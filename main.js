@@ -109,26 +109,26 @@
 
   /* ==========================================================
      PIRATE COMPANION — one sprite character, fixed bottom-right.
-     Terraria-style pose sprites + separate tool sprites layered
-     over his hands, swapped by crossfade as sections scroll by
-     ([data-pirate-pose]). The idle bob is created once and never
-     restarts; a state change only ever fades the layers involved.
+     Real frame-by-frame sprite animation: each state owns a set
+     of 4 frames (grip / wave / present) played stepped (~6 fps)
+     by ONE global ticker that never restarts; a state change
+     only crossfades the whole stack and swaps which frame set
+     and tool the ticker shows. Tool sprites stay glued to his
+     hand through the loop via per-frame offsets measured from
+     the frame art. The gun keeps its extra 1px stepped buzz
+     while the gun state is active.
      ========================================================== */
   var companion = document.getElementById("pirateCompanion");
   if (companion) {
     var leanEl = document.getElementById("pirateLean");
-    var bobEl = document.getElementById("pirateBob");
     var stageEl = document.getElementById("pirateStage");
+    var stackEl = document.getElementById("pirateStack");
 
     /* Entrance pop, with a little rotational settle. */
     gsap.from(companion, {
       scale: 0.5, autoAlpha: 0, y: 30, rotation: -5, transformOrigin: "50% 90%",
       duration: 0.85, delay: 0.45, ease: "back.out(1.8)"
     });
-
-    /* Idle bob: one continuous sine loop (~2.4s period, 3px) on
-       the bob layer. Nothing below ever kills or restarts it. */
-    gsap.to(bobEl, { y: 3, duration: 1.2, yoyo: true, repeat: -1, ease: "sine.inOut" });
 
     /* Scroll-velocity lean: rotation on the lean layer lerps
        toward the scroll signal (clamped to ±3deg) and settles
@@ -144,97 +144,127 @@
       leanTimer = setTimeout(function () { leanTo(0); }, 140);
     }, { passive: true });
 
-    /* ----- section states: pose layer + tool layer per state ----- */
+    /* ----- states: frame set + tool per state ----- */
     var STATES = {
-      wave:    { pose: "wave",    tool: null },
-      gun:     { pose: "grip",    tool: "gun" },
-      phone:   { pose: "present", tool: "phone" },
-      ring:    { pose: "present", tool: "ring" },
-      compass: { pose: "present", tool: "compass" }
+      wave:    { set: "wave",    tool: null },
+      gun:     { set: "grip",    tool: "gun" },
+      phone:   { set: "present", tool: "phone" },
+      ring:    { set: "present", tool: "ring" },
+      compass: { set: "present", tool: "compass" }
     };
-    var poseLayers = {}, toolLayers = {};
-    ["grip", "wave", "present"].forEach(function (name) {
-      poseLayers[name] = companion.querySelector(".pose-" + name);
+    /* Per-frame hand offsets, measured on the frame art (skin-
+       cluster centroids of the raised fist / the open palm,
+       relative to frame 0) in native 150px-tall frame pixels;
+       renderTool scales them to the live stage height. */
+    var OFFSETS = {
+      grip:    [[0, 0], [1, -1], [1, 0], [2, -1]],
+      present: [[0, 0], [1, -4], [0, 0], [0, 2]],
+      wave:    [[0, 0], [0, 0], [0, 0], [0, 0]]
+    };
+
+    var frameSets = { grip: [], wave: [], present: [] };
+    companion.querySelectorAll(".pirate-frame").forEach(function (img) {
+      var set = img.getAttribute("data-set");
+      var idx = parseInt(img.getAttribute("data-frame"), 10);
+      if (frameSets[set]) frameSets[set][idx] = img;
     });
+    var toolLayers = {};
     ["gun", "phone", "compass", "ring"].forEach(function (name) {
       toolLayers[name] = companion.querySelector(".tool-" + name);
     });
 
     var currentState = companion.getAttribute("data-pose") || "gun";
-    /* Stage the initial state inline so the first crossfade starts
-       from a known place (the stylesheet alone covers fallback). */
-    Object.keys(poseLayers).forEach(function (name) {
-      if (poseLayers[name]) {
-        gsap.set(poseLayers[name], { autoAlpha: STATES[currentState].pose === name ? 1 : 0 });
-      }
-    });
-    Object.keys(toolLayers).forEach(function (name) {
-      if (toolLayers[name]) {
-        gsap.set(toolLayers[name], { autoAlpha: STATES[currentState].tool === name ? 1 : 0 });
-      }
-    });
+    if (!STATES[currentState]) currentState = "gun";
+    var frameIdx = 0;
 
-    /* Gun buzz: a stepped 1px jitter on the gun layer only, like a
-       two-frame sprite animation. Runs only while the gun state is
-       active; startBuzz re-checks the state so a delayed start can
+    var showEl = function (el, show) {
+      if (!el) return;
+      el.style.opacity = show ? "1" : "0";
+      el.style.visibility = show ? "visible" : "hidden";
+    };
+
+    /* Gun buzz offset, composed with the per-frame hand offset. */
+    var buzzOffset = [0, 0];
+
+    var renderTool = function () {
+      var st = STATES[currentState];
+      if (!st || !st.tool) return;
+      var el = toolLayers[st.tool];
+      if (!el) return;
+      var scale = stageEl ? stageEl.clientHeight / 150 : 1;
+      var off = OFFSETS[st.set][frameIdx] || [0, 0];
+      var bx = st.tool === "gun" ? buzzOffset[0] : 0;
+      var by = st.tool === "gun" ? buzzOffset[1] : 0;
+      el.style.transform =
+        "translate(" + (off[0] * scale + bx) + "px," + (off[1] * scale + by) + "px)";
+    };
+
+    var applyFrame = function () {
+      var st = STATES[currentState];
+      Object.keys(frameSets).forEach(function (setName) {
+        frameSets[setName].forEach(function (img, i) {
+          showEl(img, setName === st.set && i === frameIdx);
+        });
+      });
+      Object.keys(toolLayers).forEach(function (name) {
+        showEl(toolLayers[name], name === st.tool);
+      });
+      renderTool();
+    };
+
+    /* One global frame ticker: stepped sprite playback at
+       ~6 fps (a frame every 160ms, no interpolation). It runs
+       for the life of the page; state changes never clear or
+       restart it — they only change what applyFrame shows. */
+    applyFrame();
+    setInterval(function () {
+      frameIdx = (frameIdx + 1) % 4;
+      applyFrame();
+    }, 160);
+
+    /* Gun buzz: a stepped 1px jitter on the gun layer only, like
+       a two-frame sprite animation, composed on top of the
+       frame offset. Runs only while the gun state is active;
+       startBuzz re-checks the state so a delayed start can
        never fire under the wrong pose. */
     var buzzTimer = null, buzzStep = 0;
     var buzzFrames = [[0, 0], [1, 0], [1, 1], [0, 1]];
     var startBuzz = function () {
-      var gunEl = toolLayers.gun;
-      if (!gunEl || buzzTimer || currentState !== "gun") return;
+      if (buzzTimer || currentState !== "gun") return;
       buzzStep = 0;
       buzzTimer = setInterval(function () {
-        var f = buzzFrames[buzzStep % buzzFrames.length];
+        buzzOffset = buzzFrames[buzzStep % buzzFrames.length];
         buzzStep++;
-        gunEl.style.transform = "translate(" + f[0] + "px," + f[1] + "px)";
+        renderTool();
       }, 90);
     };
     var stopBuzz = function () {
       if (buzzTimer) { clearInterval(buzzTimer); buzzTimer = null; }
-      if (toolLayers.gun) toolLayers.gun.style.transform = "";
+      buzzOffset = [0, 0];
     };
 
-    /* Wave sway: a gentle whole-sprite rock on the stage layer,
-       only in the wave state. */
-    var waveTween = null;
-    var startWave = function () {
-      if (waveTween || !stageEl) return;
-      gsap.set(stageEl, { transformOrigin: "50% 92%" });
-      waveTween = gsap.to(stageEl, {
-        rotation: 2, duration: 1.15, yoyo: true, repeat: -1, ease: "sine.inOut"
-      });
-    };
-    var stopWave = function () {
-      if (waveTween) { waveTween.kill(); waveTween = null; }
-      if (stageEl) gsap.to(stageEl, { rotation: 0, duration: 0.4, ease: "sine.out", overwrite: "auto" });
-    };
-
-    var fadeIn = function (el) {
-      if (el) gsap.to(el, { autoAlpha: 1, duration: 0.3, ease: "power1.out", overwrite: "auto" });
-    };
-    var fadeOut = function (el) {
-      if (el) gsap.to(el, { autoAlpha: 0, duration: 0.3, ease: "power1.in", overwrite: "auto" });
-    };
-
+    /* State change: crossfade the whole stack (~0.25s total);
+       the frame swap happens at the dark midpoint while the
+       ticker keeps running underneath. */
+    var stackTl = null;
     var setPose = function (stateName) {
       var next = STATES[stateName];
       if (!next || stateName === currentState) return;
-      var prev = STATES[currentState];
-      currentState = stateName;
-      companion.setAttribute("data-pose", stateName);
-
-      if (prev.pose !== next.pose) {
-        fadeOut(poseLayers[prev.pose]);
-        fadeIn(poseLayers[next.pose]);
-      }
-      if (prev.tool !== next.tool) {
-        if (prev.tool === "gun") stopBuzz();
-        fadeOut(toolLayers[prev.tool]);
-        fadeIn(toolLayers[next.tool]);
-        if (next.tool === "gun") gsap.delayedCall(0.3, startBuzz);
-      }
-      if (stateName === "wave") startWave(); else stopWave();
+      if (STATES[currentState].tool === "gun") stopBuzz();
+      if (stackTl) stackTl.kill();
+      stackTl = gsap.timeline()
+        .to(stackEl, {
+          autoAlpha: 0, duration: 0.12, ease: "power1.in",
+          onComplete: function () {
+            currentState = stateName;
+            companion.setAttribute("data-pose", stateName);
+            applyFrame();
+          }
+        })
+        .to(stackEl, { autoAlpha: 1, duration: 0.13, ease: "power1.out" })
+        .call(function () {
+          if (STATES[currentState].tool === "gun") startBuzz();
+        });
     };
 
     if (currentState === "gun") startBuzz();
