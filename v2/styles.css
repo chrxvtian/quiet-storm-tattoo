@@ -1,0 +1,213 @@
+/* Quiet Storm v2 — shadcn/ui design language, hand-implemented.
+   Dark-first: zinc-950 base, zinc-900 cards, one vermillion accent.
+   Layout/spacing utilities come from Tailwind (CDN); this file holds
+   the component classes and motion. */
+
+:root {
+  color-scheme: dark;
+  --accent: #a8341c;
+  --accent-hover: #bc3e22;
+  --accent-bright: #e0654a; /* brightened vermillion for text on dark (AA) */
+  --ring: #e0654a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #09090b; /* zinc-950 */
+  color: #fafafa; /* zinc-50 */
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---------- Buttons (shadcn variants) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease, transform 0.15s ease;
+}
+.btn svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+.btn-secondary {
+  background: #27272a; /* zinc-800 */
+  color: #fafafa;
+}
+.btn-secondary:hover {
+  background: #3f3f46; /* zinc-700 */
+}
+.btn-outline {
+  background: transparent;
+  border-color: #27272a; /* zinc-800 */
+  color: #fafafa;
+}
+.btn-outline:hover {
+  background: #18181b; /* zinc-900 */
+  border-color: #3f3f46;
+}
+.btn-ghost {
+  background: transparent;
+  color: #d4d4d8; /* zinc-300 */
+}
+.btn-ghost:hover {
+  background: #18181b;
+  color: #fafafa;
+}
+.btn-lg {
+  height: 2.75rem;
+  padding: 0 1.5rem;
+  font-size: 0.9375rem;
+  border-radius: 0.625rem;
+}
+.btn-sm {
+  height: 2.25rem;
+  padding: 0 0.75rem;
+  font-size: 0.8125rem;
+}
+
+/* Focus states — shadcn ring */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #09090b, 0 0 0 4px var(--ring);
+  border-radius: 0.375rem;
+}
+
+/* ---------- Badges / chips ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  border: 1px solid #27272a; /* zinc-800 */
+  border-radius: 9999px;
+  padding: 0.1875rem 0.625rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #d4d4d8; /* zinc-300 */
+  background: rgba(39, 39, 42, 0.35);
+  white-space: nowrap;
+}
+.badge svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+.badge-accent {
+  border-color: rgba(224, 101, 74, 0.45);
+  color: var(--accent-bright);
+  background: rgba(168, 52, 28, 0.12);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: #18181b; /* zinc-900 */
+  border: 1px solid #27272a; /* zinc-800 */
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  border-color: #3f3f46; /* zinc-700 */
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+}
+
+/* Section eyebrow label */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+.eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* Monogram avatar (artists without photos / page headers) */
+.avatar-mono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid #3f3f46;
+  background: #27272a;
+  color: #fafafa;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  flex: none;
+}
+
+/* ---------- Reveal motion ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card-hover:hover {
+    transform: none;
+  }
+  .btn:active {
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
