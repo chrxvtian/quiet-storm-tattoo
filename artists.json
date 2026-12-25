@@ -3,6 +3,43 @@
     {
       "bookingNote": "",
       "calendarUrl": "",
+      "handle": "@bigjawn13",
+      "igUrl": "https://www.instagram.com/bigjawn13/",
+      "monogram": "JR",
+      "name": "Johnny Ray Parada",
+      "photos": [
+        {
+          "alt": "Nun skull tattoo on a forearm by Johnny Ray",
+          "file": "01.jpg"
+        },
+        {
+          "alt": "Praying hands with rosary tattoo by Johnny Ray",
+          "file": "02.jpg"
+        }
+      ],
+      "routes": [
+        {
+          "href": "tel:+19513105905",
+          "kind": "call",
+          "label": "Call · (951) 310-5905"
+        },
+        {
+          "href": "mailto:tattoosbyjohnnyray@gmail.com",
+          "kind": "email",
+          "label": "Email · tattoosbyjohnnyray@gmail.com"
+        },
+        {
+          "href": "https://www.instagram.com/bigjawn13/",
+          "kind": "dm",
+          "label": "DM on Instagram"
+        }
+      ],
+      "slug": "johnny-ray",
+      "specialtyLine": "Professional tattooer with 20+ years of experience, working out of Quiet Storm in Jurupa Valley."
+    },
+    {
+      "bookingNote": "",
+      "calendarUrl": "",
       "handle": "@love2poke",
       "igUrl": "https://www.instagram.com/love2poke/",
       "monogram": "A",
@@ -248,24 +285,6 @@
       ],
       "slug": "bginks",
       "specialtyLine": "Jurupa Valley based. Walk-ins at Quiet Storm."
-    },
-    {
-      "bookingNote": "",
-      "calendarUrl": "",
-      "handle": "@jonathan.matthewss",
-      "igUrl": "https://www.instagram.com/jonathan.matthewss/",
-      "monogram": "J",
-      "name": "Jonathan",
-      "photos": [],
-      "routes": [
-        {
-          "href": "https://www.instagram.com/jonathan.matthewss/",
-          "kind": "dm",
-          "label": "DM on Instagram"
-        }
-      ],
-      "slug": "jonathan",
-      "specialtyLine": "See his latest work on Instagram"
     }
   ],
   "shop": {
