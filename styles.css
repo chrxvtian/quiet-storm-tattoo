@@ -333,62 +333,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .hero-facts { gap: 1.2rem 1.8rem; }
 }
 
-/* ---------- pirate companion (one, persistent, fixed) ---------- */
-/* Sprite companion: Terraria-style animation frames (4 per state)
-   with separate tool sprites layered over his hands. Layers stage
-   off the companion's data-pose attribute (opacity + visibility
-   only, never display), so no-JS and reduced-motion visitors get
-   frame 0 of the grip state with the gun, static; main.js runs one
-   global stepped frame ticker and crossfades the whole stack on
-   state changes. */
-.pirate-companion {
-  position: fixed; right: clamp(0.5rem, 2.5vw, 1.5rem); bottom: clamp(0.5rem, 2.5vw, 1.3rem);
-  z-index: 95; pointer-events: none;
-}
-.pirate-lean { will-change: transform; }
-.pirate-stage { position: relative; width: 150px; height: 170px; }
-.pirate-stack { position: absolute; inset: 0; }
-.pirate-shadow {
-  position: absolute; left: 50%; bottom: -3px; transform: translateX(-50%);
-  width: 78%; height: 16px; border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(28, 25, 21, 0.32) 0%, rgba(28, 25, 21, 0) 68%);
-}
-.pirate-companion img { image-rendering: pixelated; display: block; }
-.pirate-frame {
-  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
-  height: 100%; width: auto; z-index: 1;
-  opacity: 0; visibility: hidden;
-}
-.pirate-tool {
-  position: absolute; z-index: 2; height: auto;
-  opacity: 0; visibility: hidden;
-}
-/* tool placement, tuned per state pairing (gun in the grip frames'
-   raised fist; phone/compass/ring resting on the present frames'
-   open palm) — percentages of the stage, so they scale with it.
-   main.js adds a per-frame translate on top so each tool tracks
-   its hand through the frame loop. */
-.tool-gun     { left: 23%;   top: -20%;  width: 28.7%; }
-.tool-phone   { left: 70.7%; top: 16.8%; width: 26.7%; }
-.tool-compass { left: 72.7%; top: 24%;   width: 22.7%; }
-.tool-ring    { left: 74%;   top: 27%;   width: 20%; }
-
-/* static staging, keyed off the companion's data-pose: frame 0 of
-   the state's frame set plus its tool */
-.pirate-companion[data-pose="gun"] [data-set="grip"][data-frame="0"],
-.pirate-companion[data-pose="gun"] .tool-gun,
-.pirate-companion[data-pose="wave"] [data-set="wave"][data-frame="0"],
-.pirate-companion[data-pose="phone"] [data-set="present"][data-frame="0"],
-.pirate-companion[data-pose="phone"] .tool-phone,
-.pirate-companion[data-pose="ring"] [data-set="present"][data-frame="0"],
-.pirate-companion[data-pose="ring"] .tool-ring,
-.pirate-companion[data-pose="compass"] [data-set="present"][data-frame="0"],
-.pirate-companion[data-pose="compass"] .tool-compass { opacity: 1; visibility: visible; }
-
-@media (max-width: 560px) {
-  .pirate-stage { width: 110px; height: 124px; }
-}
-
 /* ---------- artist pages ---------- */
 .artist-hero {
   padding: calc(var(--header-h) + clamp(2.2rem, 6vw, 4rem)) clamp(1.1rem, 5vw, 4rem) clamp(2rem, 5vw, 3rem);
@@ -488,12 +432,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   background: #FAF8F3; border-radius: 50%; padding: 3px;
 }
 
-/* the captain's coat is near-black; a soft light halo keeps him
-   readable against the dark page (dark theme only) */
-:root[data-theme="dark"] .pirate-companion img {
-  filter: drop-shadow(0 0 5px rgba(250, 248, 243, 0.45))
-          drop-shadow(0 0 16px rgba(250, 248, 243, 0.16));
-}
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
