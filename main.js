@@ -108,35 +108,17 @@
   if (!hasGsap || prefersReduced) return;
 
   /* ==========================================================
-     PIRATE COMPANION — one character, fixed bottom-right.
-     Layered SVG (back coat / mid body / front head+arm) with
-     idle bob + blink, scroll-velocity lean & squash, pointer
-     tilt, and section poses driven by [data-pirate-pose].
+     PIRATE COMPANION — one sprite character, fixed bottom-right.
+     Terraria-style pose sprites + separate tool sprites layered
+     over his hands, swapped by crossfade as sections scroll by
+     ([data-pirate-pose]). The idle bob is created once and never
+     restarts; a state change only ever fades the layers involved.
      ========================================================== */
   var companion = document.getElementById("pirateCompanion");
   if (companion) {
-    var tiltEl = document.getElementById("pirateTilt");
     var leanEl = document.getElementById("pirateLean");
     var bobEl = document.getElementById("pirateBob");
-    var eyes = companion.querySelector(".p-eyes");
-    var pupils = companion.querySelector(".p-pupils");
-    var head = companion.querySelector(".p-head");
-    var feather = companion.querySelector(".p-feather");
-    var featherIn = companion.querySelector(".p-feather-in");
-    var midLayer = companion.querySelector(".pc-mid");
-    var shadow = companion.querySelector(".p-shadow");
-    var leftArm = companion.querySelector(".p-arm-left");
-    var armGun = companion.querySelector(".p-arm-gun");
-    var needle = companion.querySelector(".p-needle");
-    var gun = companion.querySelector(".p-gun");
-    var phone = companion.querySelector(".prop-phone");
-    var LEFT_O = "52 158", EYES_O = "120 84", HEAD_O = "120 112",
-        FEATHER_O = "86 40", ARM_O = "188 158";
-
-    /* The feather pivots at its base (where it tucks into the
-       bandana) so the lag rotation below swings the tip. */
-    if (feather) gsap.set(feather, { svgOrigin: FEATHER_O });
-    gsap.set(bobEl, { transformOrigin: "50% 100%" });
+    var stageEl = document.getElementById("pirateStage");
 
     /* Entrance pop, with a little rotational settle. */
     gsap.from(companion, {
@@ -144,248 +126,118 @@
       duration: 0.85, delay: 0.45, ease: "back.out(1.8)"
     });
 
-    /* Idle bob, with the layers drifting at different rates (depth). */
-    gsap.to(bobEl, { y: 4, duration: 1.7, yoyo: true, repeat: -1, ease: "sine.inOut" });
-    gsap.to(companion.querySelector(".pc-back"),
-      { y: 1.5, duration: 1.7, yoyo: true, repeat: -1, ease: "sine.inOut" });
-    gsap.to(companion.querySelector(".pc-front"),
-      { y: 5.5, duration: 1.7, yoyo: true, repeat: -1, ease: "sine.inOut" });
+    /* Idle bob: one continuous sine loop (~2.4s period, 3px) on
+       the bob layer. Nothing below ever kills or restarts it. */
+    gsap.to(bobEl, { y: 3, duration: 1.2, yoyo: true, repeat: -1, ease: "sine.inOut" });
 
-    /* Breathing: the chest layer swells a touch, slow and subtle. */
-    if (midLayer) {
-      gsap.to(midLayer, {
-        scaleY: 1.018, svgOrigin: "120 252",
-        duration: 2.1, yoyo: true, repeat: -1, ease: "sine.inOut"
-      });
-    }
-
-    /* Ground shadow breathes with the bob: widest/darkest as he
-       settles down onto the page, lighter as he floats up. */
-    if (shadow) {
-      gsap.to(shadow, {
-        scaleX: 1.06, opacity: 0.21, svgOrigin: "120 253",
-        duration: 1.7, yoyo: true, repeat: -1, ease: "sine.inOut"
-      });
-    }
-
-    /* Head sway: a slow, slight tilt that keeps him alive. */
-    if (head) {
-      gsap.to(head, {
-        rotation: 1.6, svgOrigin: HEAD_O,
-        duration: 2.7, yoyo: true, repeat: -1, ease: "sine.inOut"
-      });
-    }
-
-    /* Feather secondary motion: its own sway, out of phase with
-       the bob and head, so it always trails a beat behind. */
-    if (featherIn) {
-      gsap.to(featherIn, {
-        rotation: 4, svgOrigin: FEATHER_O,
-        duration: 2.3, yoyo: true, repeat: -1, ease: "sine.inOut"
-      });
-    }
-    var featherTo = feather
-      ? gsap.quickTo(feather, "rotation", { duration: 1.15, ease: "power3.out" })
-      : null;
-
-    /* Blink: quick squash, randomized cadence, with the odd
-       double-blink for character. */
-    if (eyes) {
-      var scheduleBlink = function () { gsap.delayedCall(2.4 + Math.random() * 2.6, blink); };
-      var blinkOnce = function (done) {
-        gsap.timeline({ onComplete: done })
-          .to(eyes, { scaleY: 0.08, duration: 0.055, svgOrigin: EYES_O })
-          .to(eyes, { scaleY: 1, duration: 0.1, svgOrigin: EYES_O, ease: "power2.out" });
-      };
-      var blink = function () {
-        blinkOnce(function () {
-          if (Math.random() < 0.22) {
-            gsap.delayedCall(0.16, function () { blinkOnce(scheduleBlink); });
-          } else {
-            scheduleBlink();
-          }
-        });
-      };
-      gsap.delayedCall(1.2 + Math.random() * 1.2, blink);
-    }
-
-    /* Look-around: now and then his pupils drift off to the side,
-       hold a beat, and come back. */
-    if (pupils) {
-      var lookAround = function () {
-        var dx = (Math.random() * 5 - 2.5).toFixed(1);
-        var dy = (Math.random() * 2.4 - 0.8).toFixed(1);
-        gsap.timeline({
-            onComplete: function () { gsap.delayedCall(2.8 + Math.random() * 3.4, lookAround); }
-          })
-          .to(pupils, { x: dx, y: dy, duration: 0.28, ease: "power2.out" })
-          .to(pupils, { x: 0, y: 0, duration: 0.34, ease: "power2.inOut" },
-            "+=" + (0.35 + Math.random() * 0.7).toFixed(2));
-      };
-      gsap.delayedCall(2.2 + Math.random(), lookAround);
-    }
-
-    /* Scroll-velocity lean + squash (z-rotation lives on the lean
-       layer). Longer quickTo durations = smoother, lerped feel;
-       the feather lags further behind the same signal. */
+    /* Scroll-velocity lean: rotation on the lean layer lerps
+       toward the scroll signal (clamped to ±3deg) and settles
+       back to level once scrolling stops. */
     var leanTo = gsap.quickTo(leanEl, "rotation", { duration: 0.85, ease: "power3.out" });
-    var squashTo = gsap.quickTo(leanEl, "scaleY", { duration: 0.85, ease: "power3.out" });
     var lastY = window.scrollY, leanTimer = null;
     window.addEventListener("scroll", function () {
       var y = window.scrollY;
       var v = y - lastY;
       lastY = y;
-      var lean = Math.max(-5, Math.min(5, v * 0.13));
-      leanTo(lean);
-      squashTo(1 - Math.min(Math.abs(lean) * 0.008, 0.04));
-      if (featherTo) featherTo(lean * 1.7);
+      leanTo(Math.max(-3, Math.min(3, v * 0.08)));
       if (leanTimer) clearTimeout(leanTimer);
-      leanTimer = setTimeout(function () {
-        leanTo(0); squashTo(1);
-        if (featherTo) featherTo(0);
-      }, 140);
+      leanTimer = setTimeout(function () { leanTo(0); }, 140);
     }, { passive: true });
 
-    /* 3D-feel tilt: a slight resting turn, easing toward the
-       pointer when it comes near (desktop, fine pointer). */
-    gsap.set(tiltEl, { rotationY: -6, rotationX: 0 });
-    if (finePointer) {
-      var rxTo = gsap.quickTo(tiltEl, "rotationX", { duration: 1.05, ease: "power3.out" });
-      var ryTo = gsap.quickTo(tiltEl, "rotationY", { duration: 1.05, ease: "power3.out" });
-      window.addEventListener("mousemove", function (e) {
-        var r = companion.getBoundingClientRect();
-        var dx = e.clientX - (r.left + r.width / 2);
-        var dy = e.clientY - (r.top + r.height / 2);
-        if (Math.sqrt(dx * dx + dy * dy) < 320) {
-          ryTo(Math.max(-11, Math.min(11, dx * 0.05)));
-          rxTo(Math.max(-9, Math.min(9, -dy * 0.05)));
-          if (featherTo) featherTo(Math.max(-6, Math.min(6, dx * 0.022)));
-        } else {
-          ryTo(-6);
-          rxTo(0);
-          if (featherTo) featherTo(0);
-        }
-      }, { passive: true });
-    }
+    /* ----- section states: pose layer + tool layer per state ----- */
+    var STATES = {
+      wave:    { pose: "wave",    tool: null },
+      gun:     { pose: "grip",    tool: "gun" },
+      phone:   { pose: "present", tool: "phone" },
+      ring:    { pose: "present", tool: "ring" },
+      compass: { pose: "present", tool: "compass" }
+    };
+    var poseLayers = {}, toolLayers = {};
+    ["grip", "wave", "present"].forEach(function (name) {
+      poseLayers[name] = companion.querySelector(".pose-" + name);
+    });
+    ["gun", "phone", "compass", "ring"].forEach(function (name) {
+      toolLayers[name] = companion.querySelector(".tool-" + name);
+    });
 
-    /* ----- section poses ----- */
-    var waveTl = null;
+    var currentState = companion.getAttribute("data-pose") || "gun";
+    /* Stage the initial state inline so the first crossfade starts
+       from a known place (the stylesheet alone covers fallback). */
+    Object.keys(poseLayers).forEach(function (name) {
+      if (poseLayers[name]) {
+        gsap.set(poseLayers[name], { autoAlpha: STATES[currentState].pose === name ? 1 : 0 });
+      }
+    });
+    Object.keys(toolLayers).forEach(function (name) {
+      if (toolLayers[name]) {
+        gsap.set(toolLayers[name], { autoAlpha: STATES[currentState].tool === name ? 1 : 0 });
+      }
+    });
+
+    /* Gun buzz: a stepped 1px jitter on the gun layer only, like a
+       two-frame sprite animation. Runs only while the gun state is
+       active; startBuzz re-checks the state so a delayed start can
+       never fire under the wrong pose. */
+    var buzzTimer = null, buzzStep = 0;
+    var buzzFrames = [[0, 0], [1, 0], [1, 1], [0, 1]];
+    var startBuzz = function () {
+      var gunEl = toolLayers.gun;
+      if (!gunEl || buzzTimer || currentState !== "gun") return;
+      buzzStep = 0;
+      buzzTimer = setInterval(function () {
+        var f = buzzFrames[buzzStep % buzzFrames.length];
+        buzzStep++;
+        gunEl.style.transform = "translate(" + f[0] + "px," + f[1] + "px)";
+      }, 90);
+    };
+    var stopBuzz = function () {
+      if (buzzTimer) { clearInterval(buzzTimer); buzzTimer = null; }
+      if (toolLayers.gun) toolLayers.gun.style.transform = "";
+    };
+
+    /* Wave sway: a gentle whole-sprite rock on the stage layer,
+       only in the wave state. */
+    var waveTween = null;
     var startWave = function () {
-      if (!leftArm || waveTl) return;
-      waveTl = gsap.timeline({ repeat: -1 });
-      waveTl
-        .to(leftArm, { rotation: -118, duration: 0.34, svgOrigin: LEFT_O, ease: "back.out(2.2)", overwrite: "auto" })
-        .to(leftArm, { rotation: -88, duration: 0.3, svgOrigin: LEFT_O, ease: "sine.inOut" })
-        .to(leftArm, { rotation: -118, duration: 0.3, svgOrigin: LEFT_O, ease: "sine.inOut" })
-        .to(leftArm, { rotation: -88, duration: 0.3, svgOrigin: LEFT_O, ease: "sine.inOut" });
+      if (waveTween || !stageEl) return;
+      gsap.set(stageEl, { transformOrigin: "50% 92%" });
+      waveTween = gsap.to(stageEl, {
+        rotation: 2, duration: 1.15, yoyo: true, repeat: -1, ease: "sine.inOut"
+      });
     };
     var stopWave = function () {
-      if (waveTl) { waveTl.kill(); waveTl = null; }
-      if (leftArm) gsap.to(leftArm, { rotation: 0, duration: 0.55, svgOrigin: LEFT_O, ease: "back.out(1.7)" });
+      if (waveTween) { waveTween.kill(); waveTween = null; }
+      if (stageEl) gsap.to(stageEl, { rotation: 0, duration: 0.4, ease: "sine.out", overwrite: "auto" });
     };
 
-    /* Prop crossfades: the outgoing group fades/shrinks while the
-       incoming one fades/grows in over it — no display toggles, no
-       from-scratch restarts, and nothing here ever touches the
-       idle loops (bob, breathing, blink, shadow, lean). A pose
-       change only ever animates the two prop groups involved, and
-       every tween starts from the group's current state, so fast
-       scrolling retargets mid-fade instead of snapping. */
-    var PROP_ORIGIN = { gun: "207 48", ring: "207 43", phone: "207 38", compass: "207 40" };
-    var propGroups = {};
-    ["gun", "ring", "phone", "compass"].forEach(function (name) {
-      var g = companion.querySelector(".prop-" + name);
-      if (g) {
-        propGroups[name] = g;
-        gsap.set(g, { svgOrigin: PROP_ORIGIN[name] });
-      }
-    });
-
-    var currentPose = companion.getAttribute("data-prop") || "gun";
-    /* Stage the initial prop inline so the first crossfade starts
-       from a known state (the stylesheet alone covers fallback). */
-    Object.keys(propGroups).forEach(function (name) {
-      if (name === currentPose) {
-        gsap.set(propGroups[name], { autoAlpha: 1, scale: 1, rotation: 0, y: 0 });
-      } else {
-        gsap.set(propGroups[name], { autoAlpha: 0, scale: 0.55, rotation: -10, y: 0 });
-      }
-    });
-
-    var fadePropOut = function (name) {
-      var g = propGroups[name];
-      if (!g) return;
-      gsap.to(g, {
-        autoAlpha: 0, scale: 0.55, rotation: -10,
-        duration: 0.32, ease: "power2.in", overwrite: "auto"
-      });
+    var fadeIn = function (el) {
+      if (el) gsap.to(el, { autoAlpha: 1, duration: 0.3, ease: "power1.out", overwrite: "auto" });
     };
-    var fadePropIn = function (name) {
-      var g = propGroups[name];
-      if (!g) return;
-      gsap.to(g, {
-        autoAlpha: 1, scale: 1, rotation: 0, y: 0,
-        duration: 0.42, ease: "back.out(1.7)", overwrite: "auto"
-      });
+    var fadeOut = function (el) {
+      if (el) gsap.to(el, { autoAlpha: 0, duration: 0.3, ease: "power1.in", overwrite: "auto" });
     };
 
-    /* One-shot prop effects (needle spin, phone wiggle, gun buzz)
-       are tracked and killed on the next pose change, so a delayed
-       effect can never fire under the wrong prop — the buzz in
-       particular also shakes the shared prop arm. */
-    var poseFx = [];
-    var killPoseFx = function () {
-      poseFx.forEach(function (fx) { if (fx) fx.kill(); });
-      poseFx = [];
-      if (armGun) gsap.set(armGun, { y: 0 });
+    var setPose = function (stateName) {
+      var next = STATES[stateName];
+      if (!next || stateName === currentState) return;
+      var prev = STATES[currentState];
+      currentState = stateName;
+      companion.setAttribute("data-pose", stateName);
+
+      if (prev.pose !== next.pose) {
+        fadeOut(poseLayers[prev.pose]);
+        fadeIn(poseLayers[next.pose]);
+      }
+      if (prev.tool !== next.tool) {
+        if (prev.tool === "gun") stopBuzz();
+        fadeOut(toolLayers[prev.tool]);
+        fadeIn(toolLayers[next.tool]);
+        if (next.tool === "gun") gsap.delayedCall(0.3, startBuzz);
+      }
+      if (stateName === "wave") startWave(); else stopWave();
     };
 
-    var setPose = function (pose) {
-      if (!pose || pose === currentPose) return;
-      var prevPose = currentPose;
-      currentPose = pose;
-      killPoseFx();
-      /* Whatever he was holding fades out first (when waving, his
-         hand was already empty, so there is nothing to fade). */
-      if (prevPose !== "wave") fadePropOut(prevPose);
-      if (pose === "wave") {
-        companion.setAttribute("data-prop", "none");
-        startWave();
-        return;
-      }
-      stopWave();
-      companion.setAttribute("data-prop", pose);
-      fadePropIn(pose);
-      /* A small dip of the prop arm, picked up from wherever the
-         arm is right now — a nudge, never a restart. */
-      if (armGun) {
-        gsap.to(armGun, {
-          rotation: -3, duration: 0.16, yoyo: true, repeat: 1,
-          svgOrigin: ARM_O, ease: "sine.inOut", overwrite: "auto"
-        });
-      }
-      if (pose === "compass" && needle) {
-        poseFx.push(gsap.timeline({ delay: 0.3 })
-          .fromTo(needle, { rotation: 0 },
-            { rotation: 330, duration: 0.6, svgOrigin: "207 40", ease: "power2.in" })
-          .to(needle, { rotation: 360, duration: 0.5, svgOrigin: "207 40", ease: "back.out(2.5)" })
-          .set(needle, { rotation: 0 }));
-      }
-      if (pose === "phone" && phone) {
-        poseFx.push(gsap.timeline({ delay: 0.3 })
-          .to(phone, { y: 2.2, duration: 0.15, yoyo: true, repeat: 3, ease: "sine.inOut" })
-          .set(phone, { y: 0 }));
-      }
-      if (pose === "gun" && gun) {
-        /* The buzz: rapid jitter with a tiny rotational recoil,
-           starting once the crossfade has mostly landed. */
-        poseFx.push(gsap.timeline({ delay: 0.35 })
-          .to(gun, { y: 1.3, rotation: -1.3, svgOrigin: "207 60", duration: 0.05, yoyo: true, repeat: 7, ease: "none" }, 0)
-          .to(armGun, { y: 0.7, duration: 0.05, yoyo: true, repeat: 7, ease: "none" }, 0)
-          .set(gun, { y: 0, rotation: 0 })
-          .set(armGun, { y: 0 }));
-      }
-    };
+    if (currentState === "gun") startBuzz();
 
     if (hasST) {
       document.querySelectorAll("[data-pirate-pose]").forEach(function (el) {

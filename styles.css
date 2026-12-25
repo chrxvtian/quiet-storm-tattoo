@@ -334,43 +334,54 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 /* ---------- pirate companion (one, persistent, fixed) ---------- */
+/* Sprite companion: Terraria-style pose sprites with separate tool
+   sprites layered over his hands. Layers stage off the companion's
+   data-pose attribute (opacity + visibility only, never display),
+   so no-JS and reduced-motion visitors get the static grip + gun
+   state, and main.js crossfades between states by animating the
+   same properties inline. */
 .pirate-companion {
   position: fixed; right: clamp(0.5rem, 2.5vw, 1.5rem); bottom: clamp(0.5rem, 2.5vw, 1.3rem);
-  z-index: 95; width: 168px; pointer-events: none;
-  perspective: 650px;
+  z-index: 95; pointer-events: none;
 }
-.pirate-tilt { position: relative; transform-style: preserve-3d; will-change: transform; }
 .pirate-lean, .pirate-bob { will-change: transform; }
-.pirate-companion svg {
-  position: relative; z-index: 1; display: block; width: 100%; height: auto;
-  filter: drop-shadow(0 10px 14px rgba(28, 25, 21, 0.35));
+.pirate-stage { position: relative; width: 150px; height: 170px; }
+.pirate-shadow {
+  position: absolute; left: 50%; bottom: -3px; transform: translateX(-50%);
+  width: 78%; height: 16px; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(28, 25, 21, 0.32) 0%, rgba(28, 25, 21, 0) 68%);
 }
+.pirate-companion img { image-rendering: pixelated; display: block; }
+.pirate-pose {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  height: 100%; width: auto; z-index: 1;
+  opacity: 0; visibility: hidden;
+}
+.pirate-tool {
+  position: absolute; z-index: 2; height: auto;
+  opacity: 0; visibility: hidden;
+}
+/* tool placement, tuned per pose pairing (gun over the grip pose's
+   raised fist; phone/compass/ring resting on the present pose's
+   open palm) — percentages of the stage, so they scale with it */
+.tool-gun     { left: 20%;   top: -20%;  width: 28.7%; }
+.tool-phone   { left: 69.5%; top: 5.5%;  width: 31.7%; }
+.tool-compass { left: 70.5%; top: 13.5%; width: 29.5%; }
+.tool-ring    { left: 71.5%; top: 17.5%; width: 27.2%; }
 
-/* prop staging, keyed off the companion's data-prop. Opacity +
-   visibility only — never display — so JS can crossfade one prop
-   out while the next fades in over it. Without JS (or with reduced
-   motion) the attribute alone still stages the correct prop for
-   the static fallback. */
-.pirate-companion .p-prop { opacity: 0; visibility: hidden; }
-.pirate-companion[data-prop="gun"] .prop-gun,
-.pirate-companion[data-prop="ring"] .prop-ring,
-.pirate-companion[data-prop="phone"] .prop-phone,
-.pirate-companion[data-prop="compass"] .prop-compass { opacity: 1; visibility: visible; }
-
-/* transform origins for the animated groups */
-.pirate-companion .p-arm-gun { transform-box: view-box; transform-origin: 188px 158px; }
-.pirate-companion .p-arm-left { transform-box: view-box; transform-origin: 52px 158px; }
-.pirate-companion .p-head { transform-box: view-box; transform-origin: 120px 112px; }
-.pirate-companion .p-eyes { transform-box: view-box; transform-origin: 120px 84px; }
-.pirate-companion .p-needle { transform-box: view-box; transform-origin: 207px 40px; }
-.pirate-companion .p-feather, .pirate-companion .p-feather-in { transform-box: view-box; transform-origin: 86px 40px; }
-.pirate-companion .p-shadow { transform-box: view-box; transform-origin: 120px 253px; }
-.pirate-companion .p-sparkle { transform-box: fill-box; transform-origin: center; }
-.pirate-companion[data-prop="ring"] .p-sparkle { animation: sparklePulse 0.55s ease-in-out infinite alternate; }
-@keyframes sparklePulse { from { transform: scale(0.8); opacity: 0.45; } to { transform: scale(1.3); opacity: 1; } }
+/* static staging, keyed off the companion's data-pose */
+.pirate-companion[data-pose="gun"] .pose-grip,
+.pirate-companion[data-pose="gun"] .tool-gun,
+.pirate-companion[data-pose="wave"] .pose-wave,
+.pirate-companion[data-pose="phone"] .pose-present,
+.pirate-companion[data-pose="phone"] .tool-phone,
+.pirate-companion[data-pose="ring"] .pose-present,
+.pirate-companion[data-pose="ring"] .tool-ring,
+.pirate-companion[data-pose="compass"] .pose-present,
+.pirate-companion[data-pose="compass"] .tool-compass { opacity: 1; visibility: visible; }
 
 @media (max-width: 560px) {
-  .pirate-companion { width: 118px; }
+  .pirate-stage { width: 110px; height: 124px; }
 }
 
 /* ---------- artist pages ---------- */
@@ -474,15 +485,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 /* the captain's coat is near-black; a soft light halo keeps him
    readable against the dark page (dark theme only) */
-:root[data-theme="dark"] .pirate-companion svg {
+:root[data-theme="dark"] .pirate-companion img {
   filter: drop-shadow(0 0 5px rgba(250, 248, 243, 0.45))
-          drop-shadow(0 0 16px rgba(250, 248, 243, 0.16))
-          drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55));
+          drop-shadow(0 0 16px rgba(250, 248, 243, 0.16));
 }
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pirate-companion .p-sparkle { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
