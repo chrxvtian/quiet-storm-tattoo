@@ -1,0 +1,488 @@
+/* ============================================================
+   Quiet Storm Tattoo and Piercings — styles
+   Paper #FAF8F3 · Bone #F1EBE0 · Ink #1C1915 · Vermillion #A8341C
+   New Rocker (display, the shop's own lettering) · Cinzel (eyebrow
+   labels) · Pirata One (monogram initials only) · Fraunces (serif
+   accents) · Archivo (body). No gradients.
+   ============================================================ */
+
+@font-face {
+  font-family: "Pirata One";
+  src: url("assets/fonts/PirataOne.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "New Rocker";
+  src: url("assets/fonts/NewRocker-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cinzel";
+  src: url("assets/fonts/Cinzel.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #FAF8F3;
+  --bone: #F1EBE0;
+  --ink: #1C1915;
+  --ink-soft: #4A443B;
+  --accent: #A8341C;
+  --accent-dark: #8E2B16;
+  --hairline: rgba(28, 25, 21, 0.16);
+  --hairline-light: rgba(250, 248, 243, 0.18);
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --display: "New Rocker", "Pirata One", Georgia, serif;
+  --eyebrow: "Cinzel", Georgia, serif;
+  --blackletter: "Pirata One", "Fraunces", Georgia, serif;
+  --sans: "Archivo", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --header-h: 76px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 12px);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+::selection { background: var(--accent); color: var(--paper); }
+
+.skip-link {
+  position: absolute; left: -999px; top: 0; z-index: 200;
+  background: var(--ink); color: var(--paper); padding: 0.6rem 1rem;
+}
+.skip-link:focus { left: 0; }
+
+/* ---------- type helpers ---------- */
+h1, h2 {
+  font-family: var(--display); font-weight: 400; line-height: 1.04; margin: 0;
+  text-transform: uppercase;
+}
+h3 { font-family: var(--serif); font-weight: 600; line-height: 1.04; margin: 0; }
+h2 { font-size: clamp(2.4rem, 6vw, 4.2rem); letter-spacing: 0.01em; }
+.kicker {
+  font-family: var(--eyebrow); font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent);
+  margin: 0 0 1rem;
+}
+.section-lede { max-width: 34rem; color: var(--ink-soft); font-size: 1.08rem; margin: 1.1rem 0 0; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  font-family: var(--sans); font-weight: 700; font-size: 0.95rem;
+  letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+  padding: 1rem 1.7rem; border-radius: 2px; border: 1px solid transparent;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  will-change: transform;
+}
+.btn:active { transform: scale(0.97); }
+.btn-book { background: var(--accent); color: var(--paper); }
+.btn-book:hover { background: var(--accent-dark); }
+.btn-ghost { border-color: var(--ink); color: var(--ink); background: transparent; }
+.btn-ghost:hover { background: var(--ink); color: var(--paper); }
+.btn-ink { background: var(--ink); color: var(--paper); }
+.btn-ink:hover { background: var(--accent); }
+.btn-small { padding: 0.6rem 1.15rem; font-size: 0.82rem; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px;
+}
+
+/* ---------- header ---------- */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+  background: rgba(250, 248, 243, 0.92);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--hairline);
+  transition: height 240ms var(--ease), background-color 240ms ease;
+}
+.site-header.is-scrolled { --header-h: 60px; background: rgba(250, 248, 243, 0.97); }
+.brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; min-width: 0; }
+.brand-name {
+  font-family: var(--display); font-weight: 400; font-size: 1.3rem; line-height: 1;
+  text-transform: uppercase; letter-spacing: 0.02em;
+  display: flex; flex-direction: column; white-space: nowrap;
+}
+.brand-name small {
+  font-family: var(--sans); font-weight: 600; font-size: 0.58rem;
+  letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-soft); margin-top: 0.28rem;
+}
+.site-nav { display: flex; gap: clamp(1rem, 3vw, 2.2rem); }
+.site-nav a {
+  text-decoration: none; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.04em;
+  padding: 0.3rem 0; border-bottom: 2px solid transparent; transition: border-color 160ms ease, color 160ms ease;
+}
+.site-nav a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+.header-actions { display: flex; align-items: center; gap: 1.1rem; }
+.header-call { font-weight: 700; font-size: 0.92rem; text-decoration: none; white-space: nowrap; }
+.header-call:hover { color: var(--accent); }
+.header-msg { font-weight: 700; font-size: 0.92rem; text-decoration: none; white-space: nowrap; }
+.header-msg:hover { color: var(--accent); }
+.theme-toggle {
+  font-family: var(--sans); font-weight: 600; font-size: 0.78rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--hairline); border-radius: 999px;
+  padding: 0.45rem 0.9rem; cursor: pointer; white-space: nowrap;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- hero ---------- */
+.hero {
+  padding-top: var(--header-h);
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh;
+}
+.hero-copy {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(2rem, 5vw, 4.5rem);
+  max-width: 44rem;
+}
+.hero-title {
+  font-size: clamp(3.6rem, 10.5vw, 7.8rem); line-height: 0.98; letter-spacing: 0.01em;
+}
+.hero-title .line { display: block; overflow: hidden; }
+.hero-title .line > span { display: inline-block; }
+.hero-sub { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--ink-soft); max-width: 30rem; margin: 1.6rem 0 2.1rem; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+.hero-facts {
+  display: flex; flex-wrap: wrap; gap: 1.8rem 2.6rem;
+  margin: 3rem 0 0; padding-top: 1.4rem; border-top: 1px solid var(--hairline);
+}
+.hero-facts div { margin: 0; }
+.hero-facts dt {
+  font-family: var(--eyebrow);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 0.25rem;
+}
+.hero-facts dd { margin: 0; font-weight: 600; font-size: 0.98rem; }
+.hero-logo {
+  margin: 0; background: transparent; display: flex; align-items: center; justify-content: center;
+  padding: clamp(2rem, 5vw, 4rem); min-height: 420px;
+}
+.hero-logo img { width: min(94%, 680px); height: auto; }
+/* the full banner lockup: ink art on light, white art on dark.
+   The one hero <img> carries no src in markup; the inline script
+   after it (and the theme toggle in main.js) sets src from the
+   data-theme attribute, so the browser fetches only the active
+   theme's lockup, never both. */
+
+/* ---------- sections ---------- */
+.section { padding: clamp(4rem, 9vw, 7.5rem) clamp(1.1rem, 5vw, 4rem); max-width: 1440px; margin: 0 auto; }
+.section-head { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+
+/* ---------- artists (dark, monogram cards) ---------- */
+.artists-cta { max-width: 1344px; margin: clamp(2.2rem, 4vw, 3rem) auto 0; text-align: center; }
+.artists { background: var(--ink); color: var(--paper); max-width: none; }
+.artists .section-head, .artists .artist-grid { max-width: 1344px; margin-inline: auto; }
+.artists .section-lede { color: rgba(250, 248, 243, 0.72); }
+.mono-circle {
+  font-family: var(--blackletter); font-weight: 400;
+  background: #12100D; color: var(--paper);
+  border: 1px solid rgba(250, 248, 243, 0.45); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  width: 92px; height: 92px; font-size: 2.3rem; line-height: 1;
+  padding-top: 0.35rem; /* optical: blackletter sits high */
+  transition: border-color 200ms ease, color 200ms ease;
+}
+.artist-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.6rem);
+}
+.artist-card {
+  display: flex; flex-direction: column; align-items: stretch; text-align: left;
+  gap: 0.6rem; padding: 1.1rem 1.1rem 1rem;
+  background: rgba(250, 248, 243, 0.03);
+  border: 1px solid var(--hairline-light); border-radius: 6px;
+  text-decoration: none; color: var(--paper);
+  transition: transform 220ms var(--ease), border-color 200ms ease, background-color 200ms ease;
+}
+.card-top { display: flex; align-items: center; gap: 0.8rem; }
+.card-top .mono-circle { width: 52px; height: 52px; font-size: 1.25rem; flex: none; }
+.card-id { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.card-photos { display: grid; gap: 4px; border-radius: 4px; overflow: hidden; }
+.card-photos.n2 { grid-template-columns: 1fr 1fr; }
+.card-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-photos.n2 img { aspect-ratio: 3 / 4; }
+.card-photos.n1 img { aspect-ratio: 16 / 10; }
+.card-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.6rem;
+  margin-top: auto; padding-top: 0.7rem; border-top: 1px solid var(--hairline-light);
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; color: rgba(250, 248, 243, 0.65);
+}
+.card-go { color: var(--accent); }
+.artist-card:hover, .artist-card:focus-visible {
+  transform: translateY(-4px); border-color: var(--accent);
+  background: rgba(250, 248, 243, 0.06);
+}
+.artist-card:hover .mono-circle { border-color: var(--accent); color: var(--accent); }
+.artist-card-name {
+  font-family: var(--display); font-weight: 400; font-size: 1.28rem; line-height: 1.15;
+  text-transform: uppercase; letter-spacing: 0.02em;
+}
+.artist-card-handle { font-size: 0.88rem; font-weight: 500; color: rgba(250, 248, 243, 0.6); }
+.artist-card-line { font-size: 0.95rem; color: rgba(250, 248, 243, 0.78); margin-top: 0.3rem; }
+
+/* ---------- piercings ---------- */
+.piercings { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.piercings-media { overflow: hidden; }
+.piercings-media img { width: 100%; height: auto; aspect-ratio: 3 / 3.4; object-fit: cover; }
+.piercings-copy p { color: var(--ink-soft); font-size: 1.08rem; max-width: 32rem; }
+.piercings-copy a { font-weight: 600; }
+.piercings-ctas { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.8rem; }
+
+/* ---------- booking steps ---------- */
+.booking { background: var(--bone); max-width: none; }
+.booking .section-head, .booking .steps, .booking .booking-ctas { max-width: 1344px; margin-inline: auto; }
+.steps {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: clamp(1.6rem, 4vw, 3rem);
+}
+.step { border-top: 2px solid var(--ink); padding-top: 1.3rem; }
+.step-num {
+  font-family: var(--serif); font-weight: 900; font-size: 2.6rem; color: var(--accent); line-height: 1;
+}
+.step h3 { font-size: 1.5rem; margin: 0.7rem 0 0.5rem; }
+.step p { margin: 0; color: var(--ink-soft); }
+.booking-ctas { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: clamp(2.2rem, 5vw, 3.5rem); }
+
+/* ---------- visit ---------- */
+.visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.visit-facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 2rem; }
+.visit-facts dt {
+  font-family: var(--eyebrow);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem;
+}
+.visit-facts dd { margin: 0; font-weight: 600; font-size: 1.05rem; }
+.visit-facts a { text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.visit-facts a:hover { color: var(--accent); }
+.visit-actions p { color: var(--ink-soft); font-size: 1.08rem; margin: 0 0 1.6rem; max-width: 30rem; }
+
+/* ---------- footer ---------- */
+.site-footer { background: var(--ink); color: var(--paper); padding: clamp(3.5rem, 8vw, 5.5rem) clamp(1.1rem, 5vw, 4rem) 2rem; }
+.footer-top { text-align: center; }
+.footer-lockup { width: min(400px, 84%); height: auto; margin: 0 auto; }
+.footer-grid {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem 4rem;
+  border-top: 1px solid var(--hairline-light); margin-top: 3rem; padding-top: 2.2rem;
+  text-align: center; color: rgba(250,248,243,0.85);
+}
+.footer-grid p { margin: 0; }
+.footer-grid a { text-decoration: none; }
+.footer-grid a:hover { color: var(--accent); }
+.footer-fine { text-align: center; font-size: 0.8rem; color: rgba(250,248,243,0.45); margin: 2.5rem 0 0; }
+
+/* ---------- sticky book pill ---------- */
+.book-pill {
+  position: fixed; left: 1.1rem; bottom: 1.1rem; z-index: 90;
+  background: var(--accent); color: var(--paper); text-decoration: none;
+  font-weight: 700; font-size: 0.92rem; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.95rem 1.5rem; border-radius: 999px;
+  box-shadow: 0 12px 32px rgba(28, 25, 21, 0.28);
+  opacity: 0; transform: translateY(16px); pointer-events: none;
+  transition: opacity 260ms ease, transform 260ms var(--ease), background-color 160ms ease;
+}
+.book-pill:hover { background: var(--accent-dark); }
+.book-pill.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero-logo { order: -1; min-height: 0; padding: 2.4rem 1.5rem; }
+  .hero-logo img { width: min(88vw, 520px); }
+  .hero-copy { padding-top: 2.2rem; }
+  .piercings { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .visit-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .site-nav, .header-call { display: none; }
+  .brand-name { font-size: 1.1rem; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .gallery { grid-template-columns: 1fr; }
+  .piece:nth-child(2n) { margin-top: 0; }
+  .piece img, .piece:nth-child(4n+1) img, .piece:nth-child(4n+3) img { aspect-ratio: 3 / 3.4; }
+  .visit-facts { grid-template-columns: 1fr; }
+  .hero-facts { gap: 1.2rem 1.8rem; }
+}
+
+/* ---------- pirate companion (one, persistent, fixed) ---------- */
+.pirate-companion {
+  position: fixed; right: clamp(0.5rem, 2.5vw, 1.5rem); bottom: clamp(0.5rem, 2.5vw, 1.3rem);
+  z-index: 95; width: 168px; pointer-events: none;
+  perspective: 650px;
+}
+.pirate-tilt { position: relative; transform-style: preserve-3d; will-change: transform; }
+.pirate-lean, .pirate-bob { will-change: transform; }
+.pirate-companion svg {
+  position: relative; z-index: 1; display: block; width: 100%; height: auto;
+  filter: drop-shadow(0 10px 14px rgba(28, 25, 21, 0.35));
+}
+
+/* prop staging, keyed off the companion's data-prop. Opacity +
+   visibility only — never display — so JS can crossfade one prop
+   out while the next fades in over it. Without JS (or with reduced
+   motion) the attribute alone still stages the correct prop for
+   the static fallback. */
+.pirate-companion .p-prop { opacity: 0; visibility: hidden; }
+.pirate-companion[data-prop="gun"] .prop-gun,
+.pirate-companion[data-prop="ring"] .prop-ring,
+.pirate-companion[data-prop="phone"] .prop-phone,
+.pirate-companion[data-prop="compass"] .prop-compass { opacity: 1; visibility: visible; }
+
+/* transform origins for the animated groups */
+.pirate-companion .p-arm-gun { transform-box: view-box; transform-origin: 188px 158px; }
+.pirate-companion .p-arm-left { transform-box: view-box; transform-origin: 52px 158px; }
+.pirate-companion .p-head { transform-box: view-box; transform-origin: 120px 112px; }
+.pirate-companion .p-eyes { transform-box: view-box; transform-origin: 120px 84px; }
+.pirate-companion .p-needle { transform-box: view-box; transform-origin: 207px 40px; }
+.pirate-companion .p-feather, .pirate-companion .p-feather-in { transform-box: view-box; transform-origin: 86px 40px; }
+.pirate-companion .p-shadow { transform-box: view-box; transform-origin: 120px 253px; }
+.pirate-companion .p-sparkle { transform-box: fill-box; transform-origin: center; }
+.pirate-companion[data-prop="ring"] .p-sparkle { animation: sparklePulse 0.55s ease-in-out infinite alternate; }
+@keyframes sparklePulse { from { transform: scale(0.8); opacity: 0.45; } to { transform: scale(1.3); opacity: 1; } }
+
+@media (max-width: 560px) {
+  .pirate-companion { width: 118px; }
+}
+
+/* ---------- artist pages ---------- */
+.artist-hero {
+  padding: calc(var(--header-h) + clamp(2.2rem, 6vw, 4rem)) clamp(1.1rem, 5vw, 4rem) clamp(2rem, 5vw, 3rem);
+  max-width: 56rem; margin: 0 auto; text-align: center;
+}
+.back-link {
+  display: inline-block; font-weight: 600; font-size: 0.92rem; text-decoration: none;
+  border-bottom: 1px solid var(--hairline); padding-bottom: 2px; margin-bottom: 2.2rem;
+}
+.back-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.mono-circle--xl {
+  width: 168px; height: 168px; font-size: 4.4rem; margin: 0 auto;
+  background: var(--ink); border: 2px solid var(--ink);
+  outline: 1px solid var(--ink); outline-offset: 6px;
+}
+.artist-hero-name { font-size: clamp(2.6rem, 7vw, 4.4rem); font-weight: 400; margin-top: 1.6rem; letter-spacing: 0.01em; }
+.artist-hero-handle { margin: 0.6rem 0 0; font-size: 1.05rem; font-weight: 600; }
+.artist-hero-handle a { text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.artist-hero-handle a:hover { color: var(--accent); }
+.artist-hero-line { color: var(--ink-soft); font-size: 1.12rem; max-width: 36rem; margin: 1rem auto 0; }
+.artist-work { max-width: 1200px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1.1rem, 5vw, 4rem); }
+.artist-work h2 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); margin-bottom: 1.8rem; }
+.artist-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: clamp(1.2rem, 3vw, 2.2rem); }
+.artist-photo { display: block; overflow: hidden; }
+.artist-photo img {
+  width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  transition: transform 600ms var(--ease);
+}
+.artist-photo:hover img, .artist-photo:focus-visible img { transform: scale(1.045); }
+.artist-work-note { margin-top: 1.6rem; color: var(--ink-soft); }
+.artist-work-note a { font-weight: 600; }
+.booking-block {
+  background: var(--bone); max-width: 1200px; margin: clamp(1rem, 3vw, 2rem) auto clamp(4rem, 8vw, 6rem);
+  padding: clamp(2.2rem, 5vw, 3.5rem) clamp(1.4rem, 5vw, 3rem);
+}
+.booking-block h2 { font-size: clamp(2rem, 5vw, 3.2rem); }
+.booking-lede { color: var(--ink-soft); font-size: 1.08rem; max-width: 38rem; margin: 1rem 0 0; }
+.route-btns { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.8rem; }
+.booking-note { margin: 1.4rem 0 0; font-weight: 600; font-size: 0.98rem; }
+@media (max-width: 640px) {
+  .booking-block { margin-inline: 1.1rem; }
+  .artist-work { padding-inline: 1.1rem; }
+}
+
+/* ---------- dark theme ----------
+   Light stays the default identity; dark is opt-in via the header
+   toggle (persisted as localStorage 'qs-theme') or the OS setting.
+   Only the tokens flip — components that pair --paper text on a
+   dark or vermillion surface keep a fixed light foreground here. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #161310;
+  --bone: #221D17;
+  --ink: #F3EEE3;
+  --ink-soft: #B9B09D;
+  --accent: #C2401F;
+  --accent-dark: #A8341C;
+  --hairline: rgba(243, 238, 227, 0.16);
+  --hairline-light: rgba(250, 248, 243, 0.18);
+}
+
+/* panels that ease between themes (the reduced-motion block below
+   collapses these durations for users who ask for that) */
+.artists, .site-footer, .booking, .hero-logo, .booking-block, .gallery-cta {
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+/* header bar is a hard-coded paper alpha in light mode */
+:root[data-theme="dark"] .site-header { background: rgba(22, 19, 16, 0.92); }
+:root[data-theme="dark"] .site-header.is-scrolled { background: rgba(22, 19, 16, 0.97); }
+
+/* fixed light text where --paper now means the dark page tone */
+:root[data-theme="dark"] ::selection { color: #FAF8F3; }
+:root[data-theme="dark"] .btn-book,
+:root[data-theme="dark"] .btn-ink:hover,
+:root[data-theme="dark"] .book-pill { color: #FAF8F3; }
+:root[data-theme="dark"] .book-pill { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55); }
+
+/* the already-dark sections stay dark: one step deeper than the
+   page, edged with a hairline instead of inverting */
+:root[data-theme="dark"] .artists {
+  background: #100E0B; color: #F3EEE3;
+  border-block: 1px solid rgba(250, 248, 243, 0.14);
+}
+:root[data-theme="dark"] .artist-card { color: #F3EEE3; }
+:root[data-theme="dark"] .artists .mono-circle { color: #F3EEE3; }
+:root[data-theme="dark"] .site-footer {
+  background: #100E0B; color: #F3EEE3;
+  border-top: 1px solid rgba(250, 248, 243, 0.12);
+}
+
+/* the hero lockup swaps to its white-art version in dark mode
+   (see the .lockup note above) — no medallion needed. The small
+   ship mark on artist-page headers is black art on white, so it
+   keeps a paper disc here (artwork itself is never inverted) */
+:root[data-theme="dark"] .brand-mark {
+  background: #FAF8F3; border-radius: 50%; padding: 3px;
+}
+
+/* the captain's coat is near-black; a soft light halo keeps him
+   readable against the dark page (dark theme only) */
+:root[data-theme="dark"] .pirate-companion svg {
+  filter: drop-shadow(0 0 5px rgba(250, 248, 243, 0.45))
+          drop-shadow(0 0 16px rgba(250, 248, 243, 0.16))
+          drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55));
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pirate-companion .p-sparkle { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

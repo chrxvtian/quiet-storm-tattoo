@@ -1,0 +1,339 @@
+{
+  "artists": [
+    {
+      "bookingNote": "",
+      "calendarUrl": "",
+      "handle": "@bigjawn13",
+      "igUrl": "https://www.instagram.com/bigjawn13/",
+      "monogram": "JR",
+      "name": "Johnny Ray Parada",
+      "photos": [
+        {
+          "alt": "Nun skull tattoo on a forearm by Johnny Ray",
+          "file": "01.jpg"
+        },
+        {
+          "alt": "Praying hands with rosary tattoo by Johnny Ray",
+          "file": "02.jpg"
+        }
+      ],
+      "routes": [
+        {
+          "href": "tel:+19513105905",
+          "kind": "call",
+          "label": "Call · (951) 310-5905"
+        },
+        {
+          "href": "mailto:tattoosbyjohnnyray@gmail.com",
+          "kind": "email",
+          "label": "Email · tattoosbyjohnnyray@gmail.com"
+        },
+        {
+          "href": "https://www.instagram.com/bigjawn13/",
+          "kind": "dm",
+          "label": "DM on Instagram"
+        }
+      ],
+      "slug": "johnny-ray",
+      "specialtyLine": "Professional tattooer with 20+ years of experience, working out of Quiet Storm in Jurupa Valley."
+    },
+    {
+      "bookingNote": "",
+      "calendarUrl": "",
+      "handle": "@love2poke",
+      "igUrl": "https://www.instagram.com/love2poke/",
+      "monogram": "A",
+      "name": "Aracely",
+      "photos": [],
+      "routes": [
+        {
+          "href": "tel:+19514630284",
+          "kind": "call",
+          "label": "Call · (951) 463-0284"
+        },
+        {
+          "href": "sms:+19514630284",
+          "kind": "text",
+          "label": "Text · (951) 463-0284"
+        },
+        {
+          "href": "https://www.instagram.com/love2poke/",
+          "kind": "dm",
+          "label": "DM on Instagram"
+        }
+      ],
+      "slug": "aracely",
+      "specialtyLine": "Body piercer and owner of Quiet Storm Tattoo and Piercings."
+    },
+    {
+      "bookingNote": "Kevin requires a deposit to book an appointment.",
+      "calendarUrl": "",
+      "handle": "@tattoo_chan",
+      "igUrl": "https://www.instagram.com/tattoo_chan/",
+      "monogram": "K",
+      "name": "Kevin Chan",
+      "photos": [
+        {
+          "alt": "Virgin Mary tattoo on a forearm by Kevin Chan",
+          "file": "01.jpg"
+        }
+      ],
+      "routes": [
+        {
+          "href": "sms:+19516917196",
+          "kind": "text",
+          "label": "Text · 951-691-7196"
+        },
+        {
+          "href": "https://www.instagram.com/tattoo_chan/",
+          "kind": "dm",
+          "label": "DM on Instagram"
+        }
+      ],
+      "slug": "kevin",
+      "specialtyLine": "Black and grey realism, anime tattoos, and color tattoos. Based in Riverside, CA."
+    },
+    {
+      "bookingNote": "",
+      "calendarUrl": "",
+      "handle": "@artaliveink",
+      "igUrl": "https://www.instagram.com/artaliveink/",
+      "monogram": "Df",
+      "name": "Daffid Ibarra",
+      "photos": [
+        {
+          "alt": "Tattoo work by Daffid Ibarra",
+          "file": "01.jpg"
+        }
+      ],
+      "routes": [
+        {
+          "href": "sms:+16266398781",
+          "kind": "text",
+          "label": "Text · 626-639-8781"
+        },
+        {
+          "href": "mailto:Daffid_Ibarra@proton.me",
+          "kind": "email",
+          "label": "Email · Daffid_Ibarra@proton.me"
+        },
+        {
+          "href": "https://www.instagram.com/artaliveink/",
+          "kind": "dm",
+          "label": "DM on Instagram"
+        }
+      ],
+      "slug": "daffid",
+      "specialtyLine": "Specializing in realism and Asian art."
+    },
+    {
+      "bookingNote": "",
+      "calendarUrl": "",
+      "handle": "@richie_inkz",
+      "igUrl": "https://www.instagram.com/richie_inkz/",
+      "monogram": "R",
+      "name": "Richard Alcaraz",
+      "photos": [
+        {
+          "alt": "Script lettering tattoo reading “Jennifer” with a rose, by Richie",
+          "file": "01.jpg"
+        },
+        {
+          "file": "02.jpg",
+          "alt": "Black and grey saint tattoo across a full forearm, by Richie"
+        }
+      ],
+      "routes": [
+        {
+          "href": "sms:+19514252137",
+          "kind": "text",
+          "label": "Text · 951-425-2137"
+        },
+        {
+          "href": "https://www.instagram.com/richie_inkz/",
+          "kind": "dm",
+          "label": "DM “BOOK” on Instagram"
+        }
+      ],
+      "slug": "richie",
+      "specialtyLine": "Black-and-grey tattooing, looking to do more traditional and Japanese pieces. Riverside, CA."
+    },
+    {
+      "bookingNote": "",
+      "calendarUrl": "",
+      "handle": "@big_cisco_tattoo",
+      "igUrl": "https://www.instagram.com/big_cisco_tattoo/",
+      "monogram": "C",
+      "name": "Big Cisco",
+      "photos": [
+        {
+          "alt": "Tattoo work by Big Cisco",
+          "file": "01.jpg"
+        },
+        {
+          "alt": "Tattoo work by Big Cisco",
+          "file": "02.jpg"
+        }
+      ],
+      "routes": [
+        {
+          "href": "mailto:bigciscotattoo@gmail.com",
+          "kind": "email",
+          "label": "Email · bigciscotattoo@gmail.com"
+        },
+        {
+          "href": "https://www.instagram.com/big_cisco_tattoo/",
+          "kind": "dm",
+          "label": "DM on Instagram"
+        }
+      ],
+      "slug": "cisco",
+      "specialtyLine": "“No tattoo too small.” Riverside / Jurupa Valley based."
+    },
+    {
+      "bookingNote": "",
+      "calendarUrl": "",
+      "handle": "@sixneedles",
+      "igUrl": "https://www.instagram.com/sixneedles/",
+      "monogram": "Ja",
+      "name": "Jade",
+      "photos": [
+        {
+          "alt": "Tattoo work by Jade",
+          "file": "01.jpg"
+        }
+      ],
+      "routes": [
+        {
+          "href": "https://www.instagram.com/sixneedles/",
+          "kind": "dm",
+          "label": "DM on Instagram"
+        }
+      ],
+      "slug": "jade",
+      "specialtyLine": "Books by DM at Quiet Storm. Walk-ins Saturday–Wednesday."
+    },
+    {
+      "bookingNote": "",
+      "calendarUrl": "",
+      "handle": "@_erikgonz",
+      "igUrl": "https://www.instagram.com/_erikgonz/",
+      "monogram": "E",
+      "name": "Erik",
+      "photos": [],
+      "routes": [
+        {
+          "href": "https://www.instagram.com/_erikgonz/",
+          "kind": "dm",
+          "label": "DM on Instagram"
+        }
+      ],
+      "slug": "erik",
+      "specialtyLine": "Books by DM. Also at Otzi Tattoo Company."
+    },
+    {
+      "bookingNote": "",
+      "calendarUrl": "",
+      "handle": "@mikecjohnson_",
+      "igUrl": "https://www.instagram.com/mikecjohnson_/",
+      "monogram": "M",
+      "name": "Mike J",
+      "photos": [
+        {
+          "alt": "Tattoo work by Mike J",
+          "file": "01.jpg"
+        }
+      ],
+      "routes": [
+        {
+          "href": "https://www.instagram.com/mikecjohnson_/",
+          "kind": "dm",
+          "label": "DM on Instagram"
+        }
+      ],
+      "slug": "mike",
+      "specialtyLine": "Tattooing in Redlands and at Quiet Storm in Riverside."
+    },
+    {
+      "bookingNote": "A deposit is required to book an appointment.",
+      "calendarUrl": "",
+      "handle": "@bginks27",
+      "igUrl": "https://www.instagram.com/bginks27/",
+      "monogram": "BG",
+      "name": "BG",
+      "photos": [
+        {
+          "alt": "Tattoo work by BG",
+          "file": "01.jpg"
+        },
+        {
+          "alt": "Tattoo work by BG",
+          "file": "02.jpg"
+        }
+      ],
+      "routes": [
+        {
+          "href": "sms:+17142617134",
+          "kind": "text",
+          "label": "Text · 714-261-7134"
+        },
+        {
+          "href": "https://www.instagram.com/bginks27/",
+          "kind": "dm",
+          "label": "DM on Instagram"
+        }
+      ],
+      "slug": "bginks",
+      "specialtyLine": "Jurupa Valley based. Walk-ins at Quiet Storm."
+    },
+    {
+      "bookingNote": "",
+      "calendarUrl": "",
+      "handle": "@donniethms",
+      "igUrl": "https://www.instagram.com/donniethms/",
+      "monogram": "D",
+      "name": "Donnie",
+      "photos": [
+        {
+          "alt": "Tattoo work by Donnie",
+          "file": "01.jpg"
+        }
+      ],
+      "routes": [
+        {
+          "href": "https://www.instagram.com/donniethms/",
+          "kind": "dm",
+          "label": "DM on Instagram"
+        }
+      ],
+      "slug": "donnie",
+      "specialtyLine": "Also tattooing at Raincross Tattoo and Orange Street Tattoo."
+    },
+    {
+      "bookingNote": "",
+      "calendarUrl": "",
+      "handle": "@jonathan.matthewss",
+      "igUrl": "https://www.instagram.com/jonathan.matthewss/",
+      "monogram": "J",
+      "name": "Jonathan",
+      "photos": [],
+      "routes": [
+        {
+          "href": "https://www.instagram.com/jonathan.matthewss/",
+          "kind": "dm",
+          "label": "DM on Instagram"
+        }
+      ],
+      "slug": "jonathan",
+      "specialtyLine": "See his latest work on Instagram"
+    }
+  ],
+  "shop": {
+    "address": "7920 Limonite Ave, Suite B, Jurupa Valley, CA 92509",
+    "hours": "Open daily 11 AM – 8 PM",
+    "instagram": "https://www.instagram.com/quietstormtattoo/",
+    "name": "Quiet Storm Tattoo and Piercings",
+    "phoneDisplay": "(951) 202-2562",
+    "phoneHref": "tel:+19512022562"
+  }
+}
