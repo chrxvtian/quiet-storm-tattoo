@@ -285,47 +285,6 @@
       ],
       "slug": "bginks",
       "specialtyLine": "Jurupa Valley based. Walk-ins at Quiet Storm."
-    },
-    {
-      "bookingNote": "",
-      "calendarUrl": "",
-      "handle": "@donniethms",
-      "igUrl": "https://www.instagram.com/donniethms/",
-      "monogram": "D",
-      "name": "Donnie",
-      "photos": [
-        {
-          "alt": "Tattoo work by Donnie",
-          "file": "01.jpg"
-        }
-      ],
-      "routes": [
-        {
-          "href": "https://www.instagram.com/donniethms/",
-          "kind": "dm",
-          "label": "DM on Instagram"
-        }
-      ],
-      "slug": "donnie",
-      "specialtyLine": "Also tattooing at Raincross Tattoo and Orange Street Tattoo."
-    },
-    {
-      "bookingNote": "",
-      "calendarUrl": "",
-      "handle": "@jonathan.matthewss",
-      "igUrl": "https://www.instagram.com/jonathan.matthewss/",
-      "monogram": "J",
-      "name": "Jonathan",
-      "photos": [],
-      "routes": [
-        {
-          "href": "https://www.instagram.com/jonathan.matthewss/",
-          "kind": "dm",
-          "label": "DM on Instagram"
-        }
-      ],
-      "slug": "jonathan",
-      "specialtyLine": "See his latest work on Instagram"
     }
   ],
   "shop": {
