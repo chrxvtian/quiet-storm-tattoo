@@ -22,29 +22,36 @@
 <meta property="og:image" content="../assets/artists/johnny-ray/01.jpg">
 <link rel="icon" type="image/png" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 </head>
 <body class="artist-page">
 
+<!-- ============ MESSAGE BAR ============ -->
+<a class="msg-bar" href="https://ig.me/m/quietstormtattoo" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+  <span>Message the shop</span>
+  <span class="arr" aria-hidden="true">&rarr;</span>
+</a>
+
 <!-- ============ HEADER ============ -->
 <header class="site-header" id="siteHeader">
-  <a class="brand" href="../index.html" aria-label="Quiet Storm Tattoo and Piercings — home">
-    <img class="brand-mark" src="../assets/logo-mark.png" alt="" width="44" height="40">
-    <span class="brand-name">Quiet Storm<small>Tattoo &amp; Piercings</small></span>
-  </a>
-  <nav class="site-nav" aria-label="Main">
-    <a href="../index.html#artists">Artists</a>
-    <a href="../index.html#piercings">Piercings</a>
-    <a href="../index.html#visit">Visit</a>
-  </nav>
-  <div class="header-actions">
-    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">Dark</button>
-    <a class="header-msg" href="https://ig.me/m/quietstormtattoo" target="_blank" rel="noopener">Message us</a>
-    <a class="header-call" href="tel:+19512022562">(951) 202-2562</a>
-    <a class="btn btn-book btn-small" href="../index.html#book">Book</a>
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="Quiet Storm Tattoo and Piercings — home">
+      <span class="brand-name">Quiet Storm<small>Tattoo &amp; Piercings</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#artists">Artists</a>
+      <a href="../index.html#piercings">Piercings</a>
+      <a href="../index.html#visit">Visit</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <a class="header-call" href="tel:+19512022562">(951) 202-2562</a>
+      <a class="btn btn-book btn-small" href="../index.html#book">Book</a>
+    </div>
   </div>
 </header>
 
@@ -52,22 +59,29 @@
   <!-- ============ ARTIST HERO ============ -->
   <section class="artist-hero">
     <a class="back-link" href="../index.html#artists">&larr; All artists</a>
-    <div class="mono-circle mono-circle--xl" aria-hidden="true">JR</div>
-    <h1 class="artist-hero-name">Johnny Ray Parada</h1>
-    <p class="artist-hero-handle"><a href="https://www.instagram.com/bigjawn13/" target="_blank" rel="noopener">@bigjawn13</a></p>
+    <div class="artist-hero-top">
+      <span class="mono-badge mono-badge--xl" aria-hidden="true">JR</span>
+      <div class="artist-hero-id">
+        <h1 class="artist-hero-name">Johnny Ray Parada</h1>
+        <p class="artist-hero-handle"><a href="https://www.instagram.com/bigjawn13/" target="_blank" rel="noopener">@bigjawn13</a></p>
+      </div>
+    </div>
     <p class="artist-hero-line">Professional tattooer with 20+ years of experience, working out of Quiet Storm in Jurupa Valley.</p>
+
   </section>
 
   <!-- ============ WORK ============ -->
   <section class="artist-work">
     <h2>Work by Johnny Ray Parada</h2>
     <div class="artist-photo-grid">
-      <a class="artist-photo" href="https://www.instagram.com/bigjawn13/" target="_blank" rel="noopener">
-        <img src="../assets/artists/johnny-ray/01.jpg" alt="Nun skull tattoo on a forearm by Johnny Ray" loading="lazy">
-      </a>
-      <a class="artist-photo" href="https://www.instagram.com/bigjawn13/" target="_blank" rel="noopener">
-        <img src="../assets/artists/johnny-ray/02.jpg" alt="Praying hands with rosary tattoo by Johnny Ray" loading="lazy">
-      </a>
+      <figure class="artist-photo">
+        <a href="https://www.instagram.com/bigjawn13/" target="_blank" rel="noopener"><img src="../assets/artists/johnny-ray/01.jpg" alt="Nun skull tattoo on a forearm by Johnny Ray" loading="lazy"></a>
+        <figcaption>Nun skull tattoo on a forearm by Johnny Ray</figcaption>
+      </figure>
+      <figure class="artist-photo">
+        <a href="https://www.instagram.com/bigjawn13/" target="_blank" rel="noopener"><img src="../assets/artists/johnny-ray/02.jpg" alt="Praying hands with rosary tattoo by Johnny Ray" loading="lazy"></a>
+        <figcaption>Praying hands with rosary tattoo by Johnny Ray</figcaption>
+      </figure>
     </div>
     <p class="artist-work-note">More work on <a href="https://www.instagram.com/bigjawn13/" target="_blank" rel="noopener">Instagram · @bigjawn13</a></p>
   </section>
@@ -84,20 +98,32 @@
       <a class="btn btn-ghost" href="https://www.instagram.com/bigjawn13/" target="_blank" rel="noopener">DM on Instagram</a>
     </div>
   </section>
+
+  <!-- ============ PREV / NEXT ============ -->
+  <nav class="artist-nav" aria-label="More artists">
+    <a class="prev" href="jonathan.html">&larr; Jonathan</a>
+    <a class="next" href="aracely.html">Aracely &rarr;</a>
+  </nav>
 </main>
 
 <!-- ============ FOOTER ============ -->
 <footer class="site-footer">
-  <div class="footer-top">
-    <img class="footer-lockup" src="../assets/logo-lockup-white.png" alt="Quiet Storm — Tattoos &amp; Piercings" width="1087" height="1030" loading="lazy">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img class="footer-lockup" src="../assets/logo-lockup-white.png" alt="Quiet Storm — Tattoos &amp; Piercings" width="1087" height="1030" loading="lazy">
+      <div class="footer-id">
+        <p class="footer-name">Quiet Storm</p>
+        <p class="footer-sub">Tattoo &amp; Piercings</p>
+      </div>
+    </div>
+    <div class="footer-grid">
+      <p>7920 Limonite Ave, Suite B<br>Jurupa Valley, CA 92509</p>
+      <p>Open daily 11 AM – 8 PM<br>Walk-ins welcome</p>
+      <p><a href="tel:+19512022562">(951) 202-2562</a><br><a href="https://www.instagram.com/quietstormtattoo/" target="_blank" rel="noopener">Instagram · @quietstormtattoo</a></p>
+    </div>
+    <p class="footer-fine"><a href="../index.html#artists">&larr; Back to all artists</a></p>
+    <p class="footer-fine">&copy; <span id="year">2026</span> Quiet Storm Tattoo and Piercings. All artwork shown belongs to the shop and its artists.</p>
   </div>
-  <div class="footer-grid">
-    <p>7920 Limonite Ave, Suite B<br>Jurupa Valley, CA 92509</p>
-    <p>Open daily 11 AM – 8 PM<br>Walk-ins welcome</p>
-    <p><a href="tel:+19512022562">(951) 202-2562</a><br><a href="https://www.instagram.com/quietstormtattoo/" target="_blank" rel="noopener">Instagram · @quietstormtattoo</a></p>
-  </div>
-  <p class="footer-fine"><a href="../index.html#artists">&larr; Back to all artists</a></p>
-  <p class="footer-fine">&copy; <span id="year">2026</span> Quiet Storm Tattoo and Piercings. All artwork shown belongs to the shop and its artists.</p>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>

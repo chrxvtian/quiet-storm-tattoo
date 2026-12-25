@@ -23,9 +23,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {
@@ -50,21 +47,32 @@
 
 <a class="skip-link" href="#artists">Skip to the artists</a>
 
+<!-- ============ MESSAGE BAR ============ -->
+<a class="msg-bar" href="https://ig.me/m/quietstormtattoo" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+  <span>Message the shop</span>
+  <span class="arr" aria-hidden="true">&rarr;</span>
+</a>
+
 <!-- ============ HEADER ============ -->
 <header class="site-header" id="siteHeader">
-  <a class="brand" href="#top" aria-label="Quiet Storm Tattoo and Piercings — home">
-    <span class="brand-name">Quiet Storm<small>Tattoo &amp; Piercings</small></span>
-  </a>
-  <nav class="site-nav" aria-label="Main">
-    <a href="#artists">Artists</a>
-    <a href="#piercings">Piercings</a>
-    <a href="#visit">Visit</a>
-  </nav>
-  <div class="header-actions">
-    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">Dark</button>
-    <a class="header-msg" href="https://ig.me/m/quietstormtattoo" target="_blank" rel="noopener">Message us</a>
-    <a class="header-call" href="tel:+19512022562">(951) 202-2562</a>
-    <a class="btn btn-book btn-small magnetic" href="#book">Book</a>
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="Quiet Storm Tattoo and Piercings — home">
+      <span class="brand-name">Quiet Storm<small>Tattoo &amp; Piercings</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#artists">Artists</a>
+      <a href="#piercings">Piercings</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <a class="header-call" href="tel:+19512022562">(951) 202-2562</a>
+      <a class="btn btn-book btn-small magnetic" href="#book">Book</a>
+    </div>
   </div>
 </header>
 
@@ -72,194 +80,239 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero" aria-label="Quiet Storm Tattoo and Piercings">
-    <div class="hero-copy">
-      <h1 class="hero-title">
-        <span class="line"><span>Quiet</span></span>
-        <span class="line"><span>Storm</span></span>
-      </h1>
-      <p class="hero-sub">Tattoo &amp; piercings in Jurupa Valley. Black &amp; grey, realism, color, traditional, and custom lettering — done by artists who take every piece seriously, big or small.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-book magnetic" href="#artists">Pick your artist</a>
-        <a class="btn btn-ghost" href="tel:+19512022562">Call (951) 202-2562</a>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Jurupa Valley, California</p>
+        <h1 class="hero-title">
+          <span class="line"><span>Quiet</span></span>
+          <span class="line"><span>Storm</span></span>
+        </h1>
+        <p class="hero-subline">Tattoo and Piercings</p>
+        <p class="hero-sub">Tattoo &amp; piercings in Jurupa Valley. Black &amp; grey, realism, color, traditional, and custom lettering — done by artists who take every piece seriously, big or small.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-book magnetic" href="#artists">Pick your artist</a>
+          <a class="btn btn-ghost" href="tel:+19512022562">Call (951) 202-2562</a>
+        </div>
+        <p class="hero-facts"><span>Open daily 11 AM – 8 PM</span><span>Walk-ins welcome 7 days a week</span><span>Jurupa Valley, California</span></p>
       </div>
-      <dl class="hero-facts">
-        <div><dt>Hours</dt><dd>Open daily 11 AM – 8 PM</dd></div>
-        <div><dt>Walk-ins</dt><dd>Welcome 7 days a week</dd></div>
-        <div><dt>Find us</dt><dd>Jurupa Valley, California</dd></div>
-      </dl>
+      <figure class="hero-logo">
+        <img class="lockup" id="heroLockup" alt="Quiet Storm — Tattoos &amp; Piercings" width="1087" height="1030" hidden>
+        <script>
+          (function () {
+            var h = document.getElementById("heroLockup");
+            h.src = document.documentElement.getAttribute("data-theme") === "dark"
+              ? "assets/logo-lockup-white.png" : "assets/logo-lockup-ink.png";
+            h.hidden = false;
+          })();
+        </script>
+        <noscript><img class="lockup" src="assets/logo-lockup-ink.png" alt="Quiet Storm — Tattoos &amp; Piercings" width="1087" height="1030"></noscript>
+      </figure>
     </div>
-    <figure class="hero-logo">
-      <img class="lockup" id="heroLockup" alt="Quiet Storm — Tattoos &amp; Piercings" width="1087" height="1030" hidden>
-      <script>
-        (function () {
-          var h = document.getElementById("heroLockup");
-          h.src = document.documentElement.getAttribute("data-theme") === "dark"
-            ? "assets/logo-lockup-white.png" : "assets/logo-lockup-ink.png";
-          h.hidden = false;
-        })();
-      </script>
-      <noscript><img class="lockup" src="assets/logo-lockup-ink.png" alt="Quiet Storm — Tattoos &amp; Piercings" width="1087" height="1030"></noscript>
-    </figure>
   </section>
 
   <!-- ============ ARTISTS ============ -->
   <section class="section artists" id="artists">
-    <header class="section-head reveal">
-      <p class="kicker">The crew</p>
-      <h2>Artists</h2>
-      <p class="section-lede">Twelve artists and piercers under one roof. Find your style, open their page, then reach out to the artist directly — or DM the shop and we’ll point you to the right chair.</p>
-    </header>
-    <div class="artist-grid">
+    <div class="section-inner">
+      <header class="section-head reveal">
+        <p class="kicker">The crew</p>
+        <h2>Artists</h2>
+        <p class="section-lede">Twelve artists and piercers under one roof. Find your style, open their page, then reach out to the artist directly — or DM the shop and we’ll point you to the right chair.</p>
+      </header>
+      <div class="artist-grid">
       <a class="artist-card reveal" href="artists/johnny-ray.html">
-        <span class="card-top"><span class="mono-circle" aria-hidden="true">JR</span><span class="card-id"><span class="artist-card-name">Johnny Ray Parada</span><span class="artist-card-handle">@bigjawn13</span></span></span>
-        <span class="card-photos n2"><img src="assets/artists/johnny-ray/01.jpg" alt="Nun skull tattoo on a forearm by Johnny Ray" loading="lazy" width="640" height="1137"><img src="assets/artists/johnny-ray/02.jpg" alt="Praying hands with rosary tattoo by Johnny Ray" loading="lazy" width="640" height="1137"></span>
-        <span class="artist-card-line">Professional tattooer with 20+ years of experience, working out of Quiet Storm in Jurupa Valley.</span>
-        <span class="card-foot"><span>Call to book</span><span class="card-go" aria-hidden="true">View page →</span></span>
+        <span class="card-media"><img src="assets/artists/johnny-ray/01.jpg" alt="Nun skull tattoo on a forearm by Johnny Ray" loading="lazy"><span class="mono-badge" aria-hidden="true">JR</span></span>
+        <span class="card-body">
+          <span class="artist-card-name">Johnny Ray Parada</span>
+          <span class="artist-card-handle">@bigjawn13</span>
+          <span class="artist-card-line">Professional tattooer with 20+ years of experience, working out of Quiet Storm in Jurupa Valley.</span>
+          <span class="card-foot"><span class="card-go">View artist <span class="arr" aria-hidden="true">&rarr;</span></span><span class="card-count">2 pieces</span></span>
+        </span>
       </a>
       <a class="artist-card reveal" href="artists/aracely.html">
-        <span class="card-top"><span class="mono-circle" aria-hidden="true">A</span><span class="card-id"><span class="artist-card-name">Aracely</span><span class="artist-card-handle">@love2poke</span></span></span>
-        
-        <span class="artist-card-line">Body piercer and owner of Quiet Storm Tattoo and Piercings.</span>
-        <span class="card-foot"><span>Call to book</span><span class="card-go" aria-hidden="true">View page →</span></span>
+        <span class="card-media card-media--empty"><span class="mono-badge mono-badge--lg" aria-hidden="true">A</span></span>
+        <span class="card-body">
+          <span class="artist-card-name">Aracely</span>
+          <span class="artist-card-handle">@love2poke</span>
+          <span class="artist-card-line">Body piercer and owner of Quiet Storm Tattoo and Piercings.</span>
+          <span class="card-foot"><span class="card-go">View artist <span class="arr" aria-hidden="true">&rarr;</span></span></span>
+        </span>
       </a>
       <a class="artist-card reveal" href="artists/kevin.html">
-        <span class="card-top"><span class="mono-circle" aria-hidden="true">K</span><span class="card-id"><span class="artist-card-name">Kevin Chan</span><span class="artist-card-handle">@tattoo_chan</span></span></span>
-        <span class="card-photos n1"><img src="assets/artists/kevin/01.jpg" alt="Virgin Mary tattoo on a forearm by Kevin Chan" loading="lazy" width="640" height="1137"></span>
-        <span class="artist-card-line">Black and grey realism, anime tattoos, and color tattoos. Based in Riverside, CA.</span>
-        <span class="card-foot"><span>Text to book</span><span class="card-go" aria-hidden="true">View page →</span></span>
+        <span class="card-media"><img src="assets/artists/kevin/01.jpg" alt="Virgin Mary tattoo on a forearm by Kevin Chan" loading="lazy"><span class="mono-badge" aria-hidden="true">K</span></span>
+        <span class="card-body">
+          <span class="artist-card-name">Kevin Chan</span>
+          <span class="artist-card-handle">@tattoo_chan</span>
+          <span class="artist-card-line">Black and grey realism, anime tattoos, and color tattoos. Based in Riverside, CA.</span>
+          <span class="card-foot"><span class="card-go">View artist <span class="arr" aria-hidden="true">&rarr;</span></span><span class="card-count">1 piece</span></span>
+        </span>
       </a>
       <a class="artist-card reveal" href="artists/daffid.html">
-        <span class="card-top"><span class="mono-circle" aria-hidden="true">Df</span><span class="card-id"><span class="artist-card-name">Daffid Ibarra</span><span class="artist-card-handle">@artaliveink</span></span></span>
-        <span class="card-photos n1"><img src="assets/artists/daffid/01.jpg" alt="Tattoo work by Daffid Ibarra" loading="lazy" width="1000" height="1331"></span>
-        <span class="artist-card-line">Specializing in realism and Asian art.</span>
-        <span class="card-foot"><span>Text to book</span><span class="card-go" aria-hidden="true">View page →</span></span>
+        <span class="card-media"><img src="assets/artists/daffid/01.jpg" alt="Tattoo work by Daffid Ibarra" loading="lazy"><span class="mono-badge" aria-hidden="true">Df</span></span>
+        <span class="card-body">
+          <span class="artist-card-name">Daffid Ibarra</span>
+          <span class="artist-card-handle">@artaliveink</span>
+          <span class="artist-card-line">Specializing in realism and Asian art.</span>
+          <span class="card-foot"><span class="card-go">View artist <span class="arr" aria-hidden="true">&rarr;</span></span><span class="card-count">1 piece</span></span>
+        </span>
       </a>
       <a class="artist-card reveal" href="artists/richie.html">
-        <span class="card-top"><span class="mono-circle" aria-hidden="true">R</span><span class="card-id"><span class="artist-card-name">Richard Alcaraz</span><span class="artist-card-handle">@richie_inkz</span></span></span>
-        <span class="card-photos n2"><img src="assets/artists/richie/01.jpg" alt="Script lettering tattoo reading “Jennifer” with a rose, by Richie" loading="lazy" width="1200" height="1600"><img src="assets/artists/richie/02.jpg" alt="Black and grey saint tattoo across a full forearm, by Richie" loading="lazy" width="1200" height="1600"></span>
-        <span class="artist-card-line">Black-and-grey tattooing, looking to do more traditional and Japanese pieces. Riverside, CA.</span>
-        <span class="card-foot"><span>Text to book</span><span class="card-go" aria-hidden="true">View page →</span></span>
+        <span class="card-media"><img src="assets/artists/richie/01.jpg" alt="Script lettering tattoo reading “Jennifer” with a rose, by Richie" loading="lazy"><span class="mono-badge" aria-hidden="true">R</span></span>
+        <span class="card-body">
+          <span class="artist-card-name">Richard Alcaraz</span>
+          <span class="artist-card-handle">@richie_inkz</span>
+          <span class="artist-card-line">Black-and-grey tattooing, looking to do more traditional and Japanese pieces. Riverside, CA.</span>
+          <span class="card-foot"><span class="card-go">View artist <span class="arr" aria-hidden="true">&rarr;</span></span><span class="card-count">2 pieces</span></span>
+        </span>
       </a>
       <a class="artist-card reveal" href="artists/cisco.html">
-        <span class="card-top"><span class="mono-circle" aria-hidden="true">C</span><span class="card-id"><span class="artist-card-name">Big Cisco</span><span class="artist-card-handle">@big_cisco_tattoo</span></span></span>
-        <span class="card-photos n2"><img src="assets/artists/cisco/01.jpg" alt="Tattoo work by Big Cisco" loading="lazy" width="1000" height="1250"><img src="assets/artists/cisco/02.jpg" alt="Tattoo work by Big Cisco" loading="lazy" width="1000" height="1000"></span>
-        <span class="artist-card-line">“No tattoo too small.” Riverside / Jurupa Valley based.</span>
-        <span class="card-foot"><span>Email to book</span><span class="card-go" aria-hidden="true">View page →</span></span>
+        <span class="card-media"><img src="assets/artists/cisco/01.jpg" alt="Tattoo work by Big Cisco" loading="lazy"><span class="mono-badge" aria-hidden="true">C</span></span>
+        <span class="card-body">
+          <span class="artist-card-name">Big Cisco</span>
+          <span class="artist-card-handle">@big_cisco_tattoo</span>
+          <span class="artist-card-line">“No tattoo too small.” Riverside / Jurupa Valley based.</span>
+          <span class="card-foot"><span class="card-go">View artist <span class="arr" aria-hidden="true">&rarr;</span></span><span class="card-count">2 pieces</span></span>
+        </span>
       </a>
       <a class="artist-card reveal" href="artists/jade.html">
-        <span class="card-top"><span class="mono-circle" aria-hidden="true">Ja</span><span class="card-id"><span class="artist-card-name">Jade</span><span class="artist-card-handle">@sixneedles</span></span></span>
-        <span class="card-photos n1"><img src="assets/artists/jade/01.jpg" alt="Tattoo work by Jade" loading="lazy" width="1000" height="1000"></span>
-        <span class="artist-card-line">Books by DM at Quiet Storm. Walk-ins Saturday–Wednesday.</span>
-        <span class="card-foot"><span>DM to book</span><span class="card-go" aria-hidden="true">View page →</span></span>
+        <span class="card-media"><img src="assets/artists/jade/01.jpg" alt="Tattoo work by Jade" loading="lazy"><span class="mono-badge" aria-hidden="true">Ja</span></span>
+        <span class="card-body">
+          <span class="artist-card-name">Jade</span>
+          <span class="artist-card-handle">@sixneedles</span>
+          <span class="artist-card-line">Books by DM at Quiet Storm. Walk-ins Saturday–Wednesday.</span>
+          <span class="card-foot"><span class="card-go">View artist <span class="arr" aria-hidden="true">&rarr;</span></span><span class="card-count">1 piece</span></span>
+        </span>
       </a>
       <a class="artist-card reveal" href="artists/erik.html">
-        <span class="card-top"><span class="mono-circle" aria-hidden="true">E</span><span class="card-id"><span class="artist-card-name">Erik</span><span class="artist-card-handle">@_erikgonz</span></span></span>
-        
-        <span class="artist-card-line">Books by DM. Also at Otzi Tattoo Company.</span>
-        <span class="card-foot"><span>DM to book</span><span class="card-go" aria-hidden="true">View page →</span></span>
+        <span class="card-media card-media--empty"><span class="mono-badge mono-badge--lg" aria-hidden="true">E</span></span>
+        <span class="card-body">
+          <span class="artist-card-name">Erik</span>
+          <span class="artist-card-handle">@_erikgonz</span>
+          <span class="artist-card-line">Books by DM. Also at Otzi Tattoo Company.</span>
+          <span class="card-foot"><span class="card-go">View artist <span class="arr" aria-hidden="true">&rarr;</span></span></span>
+        </span>
       </a>
       <a class="artist-card reveal" href="artists/mike.html">
-        <span class="card-top"><span class="mono-circle" aria-hidden="true">M</span><span class="card-id"><span class="artist-card-name">Mike J</span><span class="artist-card-handle">@mikecjohnson_</span></span></span>
-        <span class="card-photos n1"><img src="assets/artists/mike/01.jpg" alt="Tattoo work by Mike J" loading="lazy" width="1000" height="1333"></span>
-        <span class="artist-card-line">Tattooing in Redlands and at Quiet Storm in Riverside.</span>
-        <span class="card-foot"><span>DM to book</span><span class="card-go" aria-hidden="true">View page →</span></span>
+        <span class="card-media"><img src="assets/artists/mike/01.jpg" alt="Tattoo work by Mike J" loading="lazy"><span class="mono-badge" aria-hidden="true">M</span></span>
+        <span class="card-body">
+          <span class="artist-card-name">Mike J</span>
+          <span class="artist-card-handle">@mikecjohnson_</span>
+          <span class="artist-card-line">Tattooing in Redlands and at Quiet Storm in Riverside.</span>
+          <span class="card-foot"><span class="card-go">View artist <span class="arr" aria-hidden="true">&rarr;</span></span><span class="card-count">1 piece</span></span>
+        </span>
       </a>
       <a class="artist-card reveal" href="artists/bginks.html">
-        <span class="card-top"><span class="mono-circle" aria-hidden="true">BG</span><span class="card-id"><span class="artist-card-name">BG</span><span class="artist-card-handle">@bginks27</span></span></span>
-        <span class="card-photos n2"><img src="assets/artists/bginks/01.jpg" alt="Tattoo work by BG" loading="lazy" width="1000" height="1000"><img src="assets/artists/bginks/02.jpg" alt="Tattoo work by BG" loading="lazy" width="1000" height="1000"></span>
-        <span class="artist-card-line">Jurupa Valley based. Walk-ins at Quiet Storm.</span>
-        <span class="card-foot"><span>Text to book</span><span class="card-go" aria-hidden="true">View page →</span></span>
+        <span class="card-media"><img src="assets/artists/bginks/01.jpg" alt="Tattoo work by BG" loading="lazy"><span class="mono-badge" aria-hidden="true">BG</span></span>
+        <span class="card-body">
+          <span class="artist-card-name">BG</span>
+          <span class="artist-card-handle">@bginks27</span>
+          <span class="artist-card-line">Jurupa Valley based. Walk-ins at Quiet Storm.</span>
+          <span class="card-foot"><span class="card-go">View artist <span class="arr" aria-hidden="true">&rarr;</span></span><span class="card-count">2 pieces</span></span>
+        </span>
       </a>
       <a class="artist-card reveal" href="artists/donnie.html">
-        <span class="card-top"><span class="mono-circle" aria-hidden="true">D</span><span class="card-id"><span class="artist-card-name">Donnie</span><span class="artist-card-handle">@donniethms</span></span></span>
-        <span class="card-photos n1"><img src="assets/artists/donnie/01.jpg" alt="Tattoo work by Donnie" loading="lazy" width="1000" height="1333"></span>
-        <span class="artist-card-line">Also tattooing at Raincross Tattoo and Orange Street Tattoo.</span>
-        <span class="card-foot"><span>DM to book</span><span class="card-go" aria-hidden="true">View page →</span></span>
+        <span class="card-media"><img src="assets/artists/donnie/01.jpg" alt="Tattoo work by Donnie" loading="lazy"><span class="mono-badge" aria-hidden="true">D</span></span>
+        <span class="card-body">
+          <span class="artist-card-name">Donnie</span>
+          <span class="artist-card-handle">@donniethms</span>
+          <span class="artist-card-line">Also tattooing at Raincross Tattoo and Orange Street Tattoo.</span>
+          <span class="card-foot"><span class="card-go">View artist <span class="arr" aria-hidden="true">&rarr;</span></span><span class="card-count">1 piece</span></span>
+        </span>
       </a>
       <a class="artist-card reveal" href="artists/jonathan.html">
-        <span class="card-top"><span class="mono-circle" aria-hidden="true">J</span><span class="card-id"><span class="artist-card-name">Jonathan</span><span class="artist-card-handle">@jonathan.matthewss</span></span></span>
-        
-        <span class="artist-card-line">See his latest work on Instagram</span>
-        <span class="card-foot"><span>DM to book</span><span class="card-go" aria-hidden="true">View page →</span></span>
+        <span class="card-media card-media--empty"><span class="mono-badge mono-badge--lg" aria-hidden="true">J</span></span>
+        <span class="card-body">
+          <span class="artist-card-name">Jonathan</span>
+          <span class="artist-card-handle">@jonathan.matthewss</span>
+          <span class="artist-card-line">See his latest work on Instagram</span>
+          <span class="card-foot"><span class="card-go">View artist <span class="arr" aria-hidden="true">&rarr;</span></span></span>
+        </span>
       </a>
-    </div>
-    <div class="artists-cta">
-      <a class="btn btn-book magnetic" href="https://ig.me/m/quietstormtattoo" target="_blank" rel="noopener">Message the shop</a>
+      </div>
+      <div class="artists-cta">
+        <a class="btn btn-book magnetic" href="https://ig.me/m/quietstormtattoo" target="_blank" rel="noopener">Message the shop</a>
+      </div>
     </div>
   </section>
 
   <!-- ============ HOW IT WORKS ============ -->
   <section class="section booking" id="book">
-    <header class="section-head reveal">
-      <p class="kicker">Booking</p>
-      <h2>How it works</h2>
-      <p class="section-lede">Five steps between you and the chair. Start with the artist — everything else follows from there.</p>
-    </header>
-    <ol class="steps">
-      <li class="step reveal">
-        <span class="step-num" aria-hidden="true">1</span>
-        <h3>Pick your artist</h3>
-        <p>Look through the crew below. Every artist has their own page with their specialties, their work, and how they book.</p>
-      </li>
-      <li class="step reveal">
-        <span class="step-num" aria-hidden="true">2</span>
-        <h3>Book a free 30-min consult</h3>
-        <p>Set up a free 30-minute consultation with your artist to talk the idea through before anything is drawn up.</p>
-      </li>
-      <li class="step reveal">
-        <span class="step-num" aria-hidden="true">3</span>
-        <h3>Send your idea, size &amp; placement</h3>
-        <p>DM the shop or your artist your idea, the approximate size, and where you want it placed. Reference photos help.</p>
-      </li>
-      <li class="step reveal">
-        <span class="step-num" aria-hidden="true">4</span>
-        <h3>Get your quote</h3>
-        <p>We’ll come back with a quote and find a time that works.</p>
-      </li>
-      <li class="step reveal">
-        <span class="step-num" aria-hidden="true">5</span>
-        <h3>Sit for your session</h3>
-        <p>Come in, get comfortable, and watch it come together. Walk-ins are welcome every day for smaller pieces — first come, first served.</p>
-      </li>
-    </ol>
-    <div class="booking-ctas reveal">
-      <a class="btn btn-book magnetic" href="https://ig.me/m/quietstormtattoo" target="_blank" rel="noopener">Message the shop</a>
-      <a class="btn btn-ghost" href="tel:+19512022562">Call (951) 202-2562</a>
+    <div class="section-inner">
+      <header class="section-head reveal">
+        <p class="kicker">Booking</p>
+        <h2>How it works</h2>
+        <p class="section-lede">Five steps between you and the chair. Start with the artist — everything else follows from there.</p>
+      </header>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">01</span>
+          <h3>Pick your artist</h3>
+          <p>Look through the crew below. Every artist has their own page with their specialties, their work, and how they book.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">02</span>
+          <h3>Book a free 30-min consult</h3>
+          <p>Set up a free 30-minute consultation with your artist to talk the idea through before anything is drawn up.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">03</span>
+          <h3>Send your idea, size &amp; placement</h3>
+          <p>DM the shop or your artist your idea, the approximate size, and where you want it placed. Reference photos help.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">04</span>
+          <h3>Get your quote</h3>
+          <p>We’ll come back with a quote and find a time that works.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">05</span>
+          <h3>Sit for your session</h3>
+          <p>Come in, get comfortable, and watch it come together. Walk-ins are welcome every day for smaller pieces — first come, first served.</p>
+        </li>
+      </ol>
+      <div class="booking-ctas reveal">
+        <a class="btn btn-book magnetic" href="#artists">Pick your artist</a>
+        <a class="btn btn-ghost" href="https://ig.me/m/quietstormtattoo" target="_blank" rel="noopener">Message the shop</a>
+        <a class="call-link" href="tel:+19512022562">Call (951) 202-2562</a>
+      </div>
     </div>
   </section>
 
-
-
   <!-- ============ PIERCINGS ============ -->
   <section class="section piercings" id="piercings">
-    <div class="piercings-copy reveal">
-      <p class="kicker">Piercings</p>
-      <h2>Piercings by Aracely</h2>
-      <p>Aracely — <a href="https://www.instagram.com/love2poke/" target="_blank" rel="noopener">@love2poke</a> — is Quiet Storm’s body piercer and the shop’s owner. Questions about a piercing, or ready to get one? Reach her directly, or walk in any day of the week.</p>
-      <div class="piercings-ctas">
-        <a class="btn btn-book" href="tel:+19514630284">Call (951) 463-0284</a>
-        <a class="btn btn-ghost" href="artists/aracely.html">Aracely’s page</a>
+    <div class="section-inner piercings-inner">
+      <div class="piercings-head reveal">
+        <p class="kicker">Piercings</p>
+        <h2>Piercings by Aracely</h2>
+      </div>
+      <div class="piercings-copy reveal">
+        <p>Aracely — <a href="https://www.instagram.com/love2poke/" target="_blank" rel="noopener">@love2poke</a> — is Quiet Storm’s body piercer and the shop’s owner. Questions about a piercing, or ready to get one? Reach her directly, or walk in any day of the week.</p>
+        <div class="piercings-ctas">
+          <a class="btn btn-book" href="tel:+19514630284">Call (951) 463-0284</a>
+          <a class="btn btn-ghost" href="artists/aracely.html">Aracely’s page</a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ============ VISIT ============ -->
   <section class="section visit" id="visit">
-    <header class="section-head reveal">
-      <p class="kicker">Visit</p>
-      <h2>Find the shop</h2>
-    </header>
-    <div class="visit-grid reveal">
-      <dl class="visit-facts">
-        <div><dt>Address</dt><dd>7920 Limonite Ave, Suite B<br>Jurupa Valley, CA 92509</dd></div>
-        <div><dt>Hours</dt><dd>Open daily · 11 AM – 8 PM</dd></div>
-        <div><dt>Phone</dt><dd><a href="tel:+19512022562">(951) 202-2562</a></dd></div>
-        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/quietstormtattoo/" target="_blank" rel="noopener">@quietstormtattoo</a></dd></div>
-      </dl>
-      <div class="visit-actions">
-        <p>Walk-ins welcome 7 days a week. Swing by, look through the portfolios in person, and talk through your idea with an artist.</p>
-        <a class="btn btn-book" href="https://ig.me/m/quietstormtattoo" target="_blank" rel="noopener">Message the shop</a>
-        <a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Quiet+Storm+Tattoo+and+Piercings+7920+Limonite+Ave+Suite+B+Jurupa+Valley+CA+92509" target="_blank" rel="noopener">Get directions</a>
+    <div class="section-inner">
+      <header class="section-head reveal">
+        <p class="kicker">Visit</p>
+        <h2>Find the shop</h2>
+      </header>
+      <div class="visit-grid reveal">
+        <dl class="visit-facts">
+          <div><dt>Address</dt><dd>7920 Limonite Ave, Suite B<br>Jurupa Valley, CA 92509</dd></div>
+          <div><dt>Hours</dt><dd>Open daily · 11 AM – 8 PM</dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+19512022562">(951) 202-2562</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/quietstormtattoo/" target="_blank" rel="noopener">@quietstormtattoo</a></dd></div>
+        </dl>
+        <div class="visit-actions">
+          <p>Walk-ins welcome 7 days a week. Swing by, look through the portfolios in person, and talk through your idea with an artist.</p>
+          <a class="btn btn-book" href="https://ig.me/m/quietstormtattoo" target="_blank" rel="noopener">Message the shop</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Quiet+Storm+Tattoo+and+Piercings+7920+Limonite+Ave+Suite+B+Jurupa+Valley+CA+92509" target="_blank" rel="noopener">Get directions</a>
+        </div>
       </div>
     </div>
   </section>
@@ -268,15 +321,21 @@
 
 <!-- ============ FOOTER ============ -->
 <footer class="site-footer">
-  <div class="footer-top">
-    <img class="footer-lockup" src="assets/logo-lockup-white.png" alt="Quiet Storm — Tattoos &amp; Piercings" width="1087" height="1030" loading="lazy">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img class="footer-lockup" src="assets/logo-lockup-white.png" alt="Quiet Storm — Tattoos &amp; Piercings" width="1087" height="1030" loading="lazy">
+      <div class="footer-id">
+        <p class="footer-name">Quiet Storm</p>
+        <p class="footer-sub">Tattoo &amp; Piercings</p>
+      </div>
+    </div>
+    <div class="footer-grid">
+      <p>7920 Limonite Ave, Suite B<br>Jurupa Valley, CA 92509</p>
+      <p>Open daily 11 AM – 8 PM<br>Walk-ins welcome</p>
+      <p><a href="tel:+19512022562">(951) 202-2562</a><br><a href="https://www.instagram.com/quietstormtattoo/" target="_blank" rel="noopener">Instagram · @quietstormtattoo</a></p>
+    </div>
+    <p class="footer-fine">© <span id="year">2026</span> Quiet Storm Tattoo and Piercings. All artwork shown belongs to the shop and its artists.</p>
   </div>
-  <div class="footer-grid">
-    <p>7920 Limonite Ave, Suite B<br>Jurupa Valley, CA 92509</p>
-    <p>Open daily 11 AM – 8 PM<br>Walk-ins welcome</p>
-    <p><a href="tel:+19512022562">(951) 202-2562</a><br><a href="https://www.instagram.com/quietstormtattoo/" target="_blank" rel="noopener">Instagram · @quietstormtattoo</a></p>
-  </div>
-  <p class="footer-fine">© <span id="year">2026</span> Quiet Storm Tattoo and Piercings. All artwork shown belongs to the shop and its artists.</p>
 </footer>
 
 <!-- Sticky Book pill (appears after the hero) -->

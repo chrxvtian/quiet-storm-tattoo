@@ -17,10 +17,10 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  /* ---------- header state on scroll ---------- */
+  /* ---------- header state on scroll (shrinks after 40px) ---------- */
   var header = document.getElementById("siteHeader");
   var onScrollHeader = function () {
-    if (header) header.classList.toggle("is-scrolled", window.scrollY > 24);
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 40);
   };
   window.addEventListener("scroll", onScrollHeader, { passive: true });
   onScrollHeader();
@@ -41,7 +41,7 @@
     if (!themeToggle) return;
     var dark = document.documentElement.getAttribute("data-theme") === "dark";
     themeToggle.setAttribute("aria-pressed", dark ? "true" : "false");
-    themeToggle.textContent = dark ? "Light" : "Dark";
+    themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
   };
   if (themeToggle) {
     themeToggle.addEventListener("click", function () {
@@ -59,7 +59,9 @@
     syncThemeToggle();
   }
 
-  /* ---------- sticky Book pill (index only; absent elsewhere) ---------- */
+  /* ---------- sticky Book pill (index only; absent elsewhere) ----------
+     Shows only when the hero is out of view AND the How It Works
+     section is not visible. */
   var pill = document.getElementById("bookPill");
   var hero = document.querySelector(".hero");
   var bookSection = document.getElementById("book");
@@ -94,9 +96,9 @@
     document.querySelectorAll(".magnetic").forEach(function (el) {
       el.addEventListener("mousemove", function (e) {
         var r = el.getBoundingClientRect();
-        var x = (e.clientX - r.left - r.width / 2) / r.width;
-        var y = (e.clientY - r.top - r.height / 2) / r.height;
-        el.style.transform = "translate(" + (x * 7).toFixed(1) + "px," + (y * 5).toFixed(1) + "px)";
+        var x = e.clientX - (r.left + r.width / 2);
+        var y = e.clientY - (r.top + r.height / 2);
+        el.style.transform = "translate(" + (x * 0.22).toFixed(1) + "px," + (y * 0.32).toFixed(1) + "px)";
       });
       el.addEventListener("mouseleave", function () {
         el.style.transform = "";
@@ -111,53 +113,28 @@
   if (hero) {
     var heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
     heroTl
-      .from(".hero-mark", { autoAlpha: 0, scale: 0.82, rotate: -6, duration: 0.9 })
-      .from(".hero-title .line > span", { yPercent: 110, duration: 1.0, stagger: 0.12 }, "-=0.55")
-      .from(".hero-sub", { autoAlpha: 0, y: 22, duration: 0.7 }, "-=0.6")
-      .from(".hero-ctas", { autoAlpha: 0, y: 18, duration: 0.6 }, "-=0.45")
-      .from(".hero-facts > div", { autoAlpha: 0, y: 14, duration: 0.55, stagger: 0.09 }, "-=0.4")
-      .from(".hero-logo img", { scale: 1.07, duration: 1.6, ease: "power2.out" }, 0)
-      .from(".hero-photo figcaption", { autoAlpha: 0, y: 12, duration: 0.6 }, "-=1.0");
+      .from(".hero-logo", { clipPath: "inset(0 0 100% 0)", duration: 1.0 }, 0)
+      .from(".hero-logo img", { scale: 1.08, duration: 1.4 }, 0)
+      .from(".hero-title .line > span", { yPercent: 110, duration: 0.9, stagger: 0.12 }, 0.15)
+      .from(".hero-eyebrow, .hero-subline, .hero-sub, .hero-ctas, .hero-facts",
+        { autoAlpha: 0, y: 26, duration: 0.7, stagger: 0.09 }, 0.35);
   }
 
   if (!hasST) return;
 
-  /* Section headlines slide in. */
-  gsap.utils.toArray(".section-head").forEach(function (head) {
-    gsap.from(head, {
-      autoAlpha: 0, x: -36, duration: 0.9, ease: "power3.out",
-      scrollTrigger: { trigger: head, start: "top 84%" }
+  /* Hero logo parallax, scrubbed. */
+  if (hero) {
+    gsap.to(".hero-logo img", {
+      yPercent: 8, ease: "none",
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
     });
-  });
+  }
 
-  /* Gallery: images un-clip with stagger per row-ish batch. */
-  gsap.utils.toArray(".piece").forEach(function (piece, i) {
-    gsap.from(piece, {
-      autoAlpha: 0, y: 56,
-      clipPath: "inset(0 0 100% 0)",
-      duration: 0.95, ease: "power3.out",
-      delay: (i % 3) * 0.1,
-      scrollTrigger: { trigger: piece, start: "top 88%" }
-    });
-  });
-
-  /* Everything else marked .reveal fades up. */
+  /* Scroll reveals: rise + fade, set from JS only. */
   gsap.utils.toArray(".reveal").forEach(function (el) {
-    if (el.classList.contains("piece") || el.classList.contains("section-head")) return;
     gsap.from(el, {
-      autoAlpha: 0, y: 34, duration: 0.85, ease: "power3.out",
+      autoAlpha: 0, y: 34, duration: 0.8, ease: "power3.out",
       scrollTrigger: { trigger: el, start: "top 88%" }
     });
   });
-
-  /* Piercings photo: gentle parallax settle. */
-  var pierImg = document.querySelector(".piercings-media img");
-  if (pierImg) {
-    gsap.fromTo(pierImg,
-      { scale: 1.08 },
-      {
-        scale: 1, ease: "none",
-        scrollTrigger: { trigger: ".piercings-media", start: "top bottom", end: "bottom top", scrub: true }
-      });
-  }
 })();
